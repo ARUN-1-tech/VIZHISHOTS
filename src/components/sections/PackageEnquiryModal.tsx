@@ -1,0 +1,290 @@
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { CheckCircle2, X } from "lucide-react";
+import { EVENT_TYPES, PACKAGES, SERVICES } from "@/data/studioData";
+import { LiquidButton } from "@/components/ui/LiquidButton";
+
+interface PackageEnquiryModalProps {
+  isOpen: boolean;
+  initialPackage?: string;
+  initialService?: string;
+  onClose: () => void;
+}
+
+export function PackageEnquiryModal({
+  isOpen,
+  initialPackage = "",
+  initialService = "",
+  onClose,
+}: PackageEnquiryModalProps) {
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [email, setEmail] = useState("");
+  const [eventType, setEventType] = useState(EVENT_TYPES[0]);
+  const [eventDate, setEventDate] = useState("");
+  const [eventLocation, setEventLocation] = useState("");
+  const [selectedPackage, setSelectedPackage] = useState(
+    initialPackage || PACKAGES[1].name
+  );
+  const [requiredServices, setRequiredServices] = useState<string[]>(() =>
+    initialService ? [initialService] : []
+  );
+  const [message, setMessage] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [isOpen, onClose]);
+
+  const toggleService = (title: string) => {
+    setRequiredServices((prev) =>
+      prev.includes(title) ? prev.filter((s) => s !== title) : [...prev, title]
+    );
+  };
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
+  const resetAndClose = () => {
+    setSubmitted(false);
+    onClose();
+  };
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          role="dialog"
+          aria-modal="true"
+          aria-label="Package & Date Enquiry"
+          className="fixed inset-0 z-[100] bg-[#071D16]/85 backdrop-blur-xl flex items-center justify-center p-4 overflow-y-auto"
+          onClick={resetAndClose}
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.95, y: 20 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 20 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-2xl glass-panel rounded-3xl p-6 sm:p-8 border border-[#5EBE97]/40 shadow-[0_30px_90px_rgba(0,0,0,0.75)] my-auto"
+          >
+            <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#5EBE97]/20">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+                  Reserve Your Date · Demo Enquiry
+                </p>
+                <h3 className="font-display text-3xl tracking-wider text-[#D6F7E8] mt-1">
+                  Package &amp; Booking Enquiry
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={resetAndClose}
+                aria-label="Close enquiry modal"
+                className="w-9 h-9 rounded-full bg-[#0E3B2E] border border-[#5EBE97]/35 flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            {submitted ? (
+              <div className="py-10 text-center space-y-4">
+                <CheckCircle2 className="w-14 h-14 text-[#5EBE97] mx-auto" />
+                <h4 className="font-display text-3xl tracking-wider text-[#D6F7E8]">
+                  Demo Enquiry Received
+                </h4>
+                <p className="text-sm text-[#D6F7E8]/80 max-w-md mx-auto">
+                  Thank you, <span className="text-[#5EBE97]">{name}</span>. Your
+                  sample enquiry for{" "}
+                  <span className="text-[#5EBE97]">{selectedPackage}</span> (
+                  {eventType}) has been recorded in this demonstration preview.
+                </p>
+                <div className="pt-2">
+                  <LiquidButton onClick={resetAndClose} showArrow={false}>
+                    Done
+                  </LiquidButton>
+                </div>
+              </div>
+            ) : (
+              <form onSubmit={handleSubmit} className="mt-6 space-y-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Customer Name *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
+                      placeholder="Your full name"
+                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Phone Number *
+                    </label>
+                    <input
+                      type="tel"
+                      required
+                      value={phone}
+                      onChange={(e) => setPhone(e.target.value)}
+                      placeholder="+91 00000 00000"
+                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      required
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="you@example.com"
+                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Selected Package
+                    </label>
+                    <select
+                      value={selectedPackage}
+                      onChange={(e) => setSelectedPackage(e.target.value)}
+                      className="w-full rounded-xl bg-[#071D16]/90 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                    >
+                      {PACKAGES.map((pkg) => (
+                        <option key={pkg.id} value={pkg.name}>
+                          {pkg.name} ({pkg.samplePrice})
+                        </option>
+                      ))}
+                      <option value="Custom Bespoke Package">
+                        Custom Bespoke Package
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Event Type *
+                    </label>
+                    <select
+                      value={eventType}
+                      onChange={(e) => setEventType(e.target.value)}
+                      className="w-full rounded-xl bg-[#071D16]/90 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                    >
+                      {EVENT_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {type}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Event Date *
+                    </label>
+                    <input
+                      type="date"
+                      required
+                      value={eventDate}
+                      onChange={(e) => setEventDate(e.target.value)}
+                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                      Event Location *
+                    </label>
+                    <input
+                      type="text"
+                      required
+                      value={eventLocation}
+                      onChange={(e) => setEventLocation(e.target.value)}
+                      placeholder="City / Venue"
+                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    />
+                  </div>
+                </div>
+
+                {/* Required Services Pills */}
+                <div>
+                  <label className="block text-xs text-[#D6F7E8]/75 mb-2">
+                    Required Services
+                  </label>
+                  <div className="flex flex-wrap gap-2">
+                    {SERVICES.map((svc) => {
+                      const active = requiredServices.includes(svc.title);
+                      return (
+                        <button
+                          key={svc.id}
+                          type="button"
+                          onClick={() => toggleService(svc.title)}
+                          className={`px-3 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
+                            active
+                              ? "bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]"
+                              : "bg-[#071D16]/70 text-[#D6F7E8]/75 border border-[#5EBE97]/25 hover:border-[#5EBE97]/55"
+                          }`}
+                        >
+                          {svc.title}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    Additional Message
+                  </label>
+                  <textarea
+                    rows={3}
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
+                    placeholder="Share your vision, schedule, or any special requests..."
+                    className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                  />
+                </div>
+
+                <div className="pt-2 flex items-center justify-end gap-3">
+                  <button
+                    type="button"
+                    onClick={resetAndClose}
+                    className="px-5 py-2.5 rounded-full text-xs uppercase tracking-wider text-[#D6F7E8]/75 hover:text-[#D6F7E8] cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <LiquidButton type="submit">Submit Enquiry</LiquidButton>
+                </div>
+              </form>
+            )}
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

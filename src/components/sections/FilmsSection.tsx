@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,7 +11,6 @@ import {
   Clapperboard,
   Film,
   MapPin,
-  Play,
   X,
 } from "lucide-react";
 import {
@@ -21,7 +19,7 @@ import {
   type FilmItem,
 } from "@/data/studioData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TiltCard } from "@/components/ui/TiltCard";
+import { MobileCylinderCarousel } from "@/components/ui/MobileCylinderCarousel";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,127 +39,91 @@ function FilmstripCard({
   index: number;
   onPlay: () => void;
 }) {
-  const videoRef = useRef<HTMLVideoElement>(null);
-  const [hovered, setHovered] = useState(false);
   const prefersReduced = useReducedMotion();
 
-  const handleMouseEnter = () => {
-    setHovered(true);
-    if (!prefersReduced && videoRef.current) {
-      videoRef.current.currentTime = 0;
-      videoRef.current.play().catch(() => {});
-    }
-  };
-
-  const handleMouseLeave = () => {
-    setHovered(false);
-    if (videoRef.current) {
-      videoRef.current.pause();
-    }
-  };
-
   return (
-    <motion.div
-      layout
-      initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      exit={prefersReduced ? undefined : { opacity: 0, scale: 0.96 }}
-      transition={{ duration: 0.45, delay: index * 0.05, ease: [0.22, 1, 0.36, 1] }}
+    <button
+      type="button"
+      data-cursor="play"
+      onClick={onPlay}
+      className="group relative w-full h-[320px] sm:h-[365px] text-left liquid-glass-card nav-sheen rounded-3xl overflow-hidden p-3 cursor-pointer focus:outline-none active:scale-[0.98] transition-all duration-500 hover:border-[#5EBE97]/65 flex flex-col justify-between"
     >
-      <TiltCard maxTilt={4} className="rounded-3xl">
-        <button
-          type="button"
-          data-cursor="play"
-          onClick={onPlay}
-          onMouseEnter={handleMouseEnter}
-          onMouseLeave={handleMouseLeave}
-          className="group relative w-full text-left glass-panel glass-panel-hover rounded-3xl overflow-hidden p-3 cursor-pointer focus:outline-none"
+      {/* Specular Top Glass Rim */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/55 to-transparent z-20"
+      />
+
+      <div>
+        {/* Filmstrip Top Perforations */}
+        <div
+          aria-hidden="true"
+          className="flex items-center justify-between px-2.5 pb-2 opacity-50 group-hover:opacity-85 transition-opacity"
         >
-          {/* Filmstrip Top Perforations */}
-          <div
-            aria-hidden="true"
-            className="flex items-center justify-between px-3 pb-2 opacity-40 group-hover:opacity-80 transition-opacity"
+          <div className="flex items-center gap-1.5">
+            {Array.from({ length: 6 }).map((_, i) => (
+              <span
+                key={i}
+                className="w-2 h-1 rounded-sm bg-[#5EBE97]/60"
+              />
+            ))}
+          </div>
+          <span className="text-[10px] font-mono tracking-widest text-[#5EBE97]">
+            REEL 0{index + 1}
+          </span>
+        </div>
+
+        {/* Widescreen 16:9 Cinema Frame — Plays Full Video Till End & Loops */}
+        <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#5EBE97]/30 bg-[#071D16]">
+          <video
+            autoPlay={!prefersReduced}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={film.posterUrl}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
           >
-            <div className="flex items-center gap-1.5">
-              {Array.from({ length: 6 }).map((_, i) => (
-                <span
-                  key={i}
-                  className="w-2.5 h-1 rounded-sm bg-[#5EBE97]/50"
-                />
-              ))}
-            </div>
-            <span className="text-[10px] font-mono tracking-widest text-[#5EBE97]">
-              REEL 0{index + 1}
+            <source src={film.videoUrl} type="video/mp4" />
+          </video>
+
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/85 via-transparent to-[#071D16]/25" />
+
+          {/* Top Badges */}
+          <div className="absolute top-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2">
+            <span className="px-2.5 py-0.5 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/35 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#5EBE97]">
+              {film.category}
+            </span>
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/30 text-[10px] font-mono text-[#D6F7E8]">
+              <Clock className="w-3 h-3 text-[#5EBE97]" />
+              <span>{film.duration}</span>
             </span>
           </div>
 
-          {/* Widescreen 16:9 Cinema Frame with Hover Preview */}
-          <div className="relative aspect-video w-full rounded-2xl overflow-hidden border border-[#5EBE97]/25 bg-[#071D16]">
-            <Image
-              src={film.posterUrl}
-              alt={film.title}
-              fill
-              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-              className={`object-cover transition-all duration-700 ${
-                hovered ? "opacity-0 scale-105" : "opacity-100 group-hover:scale-105"
-              }`}
-            />
+          <span className="absolute bottom-2 right-2.5 px-2.5 py-0.5 rounded-full bg-[#071D16]/70 border border-[#5EBE97]/35 text-[9px] uppercase tracking-[0.16em] text-[#D6F7E8]/85 group-hover:border-[#5EBE97] group-hover:text-[#5EBE97] transition-colors">
+            Watch Full
+          </span>
+        </div>
+      </div>
 
-            <video
-              ref={videoRef}
-              muted
-              loop
-              playsInline
-              preload="none"
-              poster={film.posterUrl}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ${
-                hovered ? "opacity-100" : "opacity-0"
-              }`}
-            >
-              <source src={film.videoUrl} type="video/mp4" />
-            </video>
-
-            <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/90 via-[#071D16]/20 to-transparent" />
-
-            {/* Top Badges */}
-            <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2">
-              <span className="px-2.5 py-1 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/35 text-[10px] uppercase tracking-[0.18em] text-[#5EBE97]">
-                {film.category}
-              </span>
-              <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/30 text-[11px] font-mono text-[#D6F7E8]">
-                <Clock className="w-3 h-3 text-[#5EBE97]" />
-                <span>{film.duration}</span>
-              </span>
-            </div>
-
-            {/* Center Play Button */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <span className="w-12 h-12 rounded-full liquid-btn flex items-center justify-center transition-transform duration-300 group-hover:scale-110">
-                <Play className="w-4 h-4 text-[#D6F7E8] fill-[#D6F7E8] ml-0.5" />
-              </span>
-            </div>
-          </div>
-
-          {/* Film Details Footer */}
-          <div className="px-2 pt-3.5 pb-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] uppercase tracking-[0.18em] text-[#5EBE97] truncate">
-                {film.couple}
-              </p>
-              <span className="text-[11px] text-[#D6F7E8]/55 truncate">
-                {film.location}
-              </span>
-            </div>
-            <h4 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8] mt-1 group-hover:text-[#5EBE97] transition-colors">
-              {film.title}
-            </h4>
-            <p className="mt-1 text-xs text-[#D6F7E8]/75 font-light line-clamp-2">
-              {film.synopsis}
-            </p>
-          </div>
-        </button>
-      </TiltCard>
-    </motion.div>
+      {/* Film Details Footer */}
+      <div className="px-1.5 pt-3 pb-1">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-[10px] uppercase tracking-[0.16em] text-[#5EBE97] truncate">
+            {film.couple}
+          </p>
+          <span className="text-[10px] text-[#D6F7E8]/55 truncate shrink-0 max-w-[40%]">
+            {film.location}
+          </span>
+        </div>
+        <h4 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8] mt-0.5 group-hover:text-[#5EBE97] transition-colors truncate">
+          {film.title}
+        </h4>
+        <p className="mt-1 text-xs text-[#D6F7E8]/75 font-light line-clamp-2 min-h-[2rem]">
+          {film.synopsis}
+        </p>
+      </div>
+    </button>
   );
 }
 
@@ -238,34 +200,38 @@ export function FilmsSection() {
   }, [activeFilm, goNextFilm, goPrevFilm]);
 
   return (
-    <section id="films" className="relative z-10 py-24 sm:py-32 px-4 sm:px-6">
+    <section id="films" className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Cinematic Motion · Video Gallery"
           title="Wedding Films"
           scriptAccent="In Motion & Sound"
-          description="Hover any widescreen reel for a live preview, filter by film style, or launch the immersive emerald cinema player."
+          description="Explore our full-length looping wedding films below and tap any reel to enter the cinema player."
         />
 
-        {/* Large Featured Cinema Stage */}
+        {/* Large Featured Cinema Stage — Plays Full Video & Loops */}
         <div
           ref={stageRef}
           data-cursor="play"
-          className="group relative rounded-[2rem] overflow-hidden border border-[#5EBE97]/30 shadow-[0_30px_90px_rgba(0,0,0,0.65)] aspect-[16/9] max-h-[580px] w-full cursor-pointer"
+          className="group relative rounded-[1.75rem] sm:rounded-[2rem] overflow-hidden border border-[#5EBE97]/30 shadow-[0_30px_90px_rgba(0,0,0,0.65)] aspect-[16/10] sm:aspect-[16/9] max-h-[580px] w-full cursor-pointer"
           onClick={() => setActiveFilmId(featured.id)}
         >
-          <Image
-            src={featured.posterUrl}
-            alt={featured.title}
-            fill
-            sizes="100vw"
-            className="object-cover transition-transform duration-1000 group-hover:scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-[#071D16] via-[#071D16]/35 to-[#071D16]/40" />
+          <video
+            autoPlay={!prefersReduced}
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster={featured.posterUrl}
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-105"
+          >
+            <source src={featured.videoUrl} type="video/mp4" />
+          </video>
+          <div className="absolute inset-0 bg-gradient-to-t from-[#071D16] via-[#071D16]/25 to-[#071D16]/35" />
 
           {/* Top Meta */}
-          <div className="absolute top-5 left-5 right-5 flex items-center justify-between gap-3">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
+          <div className="absolute top-4 sm:top-5 left-4 sm:left-5 right-4 sm:right-5 flex items-center justify-between gap-3">
+            <span className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full glass-panel text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
               <Film className="w-3.5 h-3.5" />
               <span>Featured Sample Film</span>
             </span>
@@ -275,22 +241,10 @@ export function FilmsSection() {
             </span>
           </div>
 
-          {/* Center Custom Liquid-Glass Play Button */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <button
-              type="button"
-              aria-label={`Play ${featured.title}`}
-              className="relative w-20 h-20 sm:w-24 sm:h-24 rounded-full liquid-btn flex items-center justify-center group-hover:scale-110 transition-transform duration-500 cursor-pointer"
-            >
-              <span className="absolute inset-0 rounded-full border border-[#5EBE97]/50 animate-ping opacity-30" />
-              <Play className="w-8 h-8 sm:w-9 sm:h-9 text-[#D6F7E8] fill-[#D6F7E8] ml-1" />
-            </button>
-          </div>
-
           {/* Bottom Film Info */}
-          <div className="absolute bottom-5 sm:bottom-8 left-5 sm:left-8 right-5 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 right-4 sm:right-8 flex flex-col sm:flex-row sm:items-end justify-between gap-3">
             <div>
-              <p className="text-xs uppercase tracking-[0.2em] text-[#5EBE97]">
+              <p className="text-[11px] sm:text-xs uppercase tracking-[0.2em] text-[#5EBE97]">
                 {featured.couple}
               </p>
               <h3 className="font-display text-3xl sm:text-5xl tracking-wider text-[#D6F7E8] mt-1">
@@ -300,7 +254,7 @@ export function FilmsSection() {
                 {featured.synopsis}
               </p>
             </div>
-            <div className="inline-flex items-center gap-1.5 text-xs text-[#D6F7E8]/80">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full glass-panel text-[11px] text-[#D6F7E8]/90 self-start sm:self-auto">
               <MapPin className="w-3.5 h-3.5 text-[#5EBE97]" />
               <span>{featured.location}</span>
             </div>
@@ -308,9 +262,9 @@ export function FilmsSection() {
         </div>
 
         {/* Widescreen Video Gallery Filter Bar */}
-        <div className="mt-12 mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel rounded-3xl p-4 sm:px-6">
+        <div className="mt-10 sm:mt-12 mb-6 sm:mb-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 glass-panel rounded-3xl p-4 sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="w-9 h-9 rounded-full bg-[#174D38]/80 border border-[#5EBE97]/40 flex items-center justify-center">
+            <span className="w-9 h-9 rounded-full bg-[#174D38]/80 border border-[#5EBE97]/40 flex items-center justify-center shrink-0">
               <Clapperboard className="w-4 h-4 text-[#5EBE97]" />
             </span>
             <div>
@@ -323,7 +277,7 @@ export function FilmsSection() {
             </div>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 sm:pb-0">
             {FILM_CATEGORIES.map((category) => {
               const active = selectedCategory === category;
               return (
@@ -331,7 +285,7 @@ export function FilmsSection() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`relative px-4 py-1.5 rounded-full text-xs transition-colors cursor-pointer ${
+                  className={`relative px-4 py-1.5 rounded-full text-xs whitespace-nowrap transition-colors cursor-pointer shrink-0 ${
                     active
                       ? "text-[#D6F7E8]"
                       : "text-[#D6F7E8]/70 hover:text-[#D6F7E8]"
@@ -351,22 +305,24 @@ export function FilmsSection() {
           </div>
         </div>
 
-        {/* Widescreen Filmstrip Grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <AnimatePresence mode="popLayout">
-            {filteredReels.map((reel, idx) => (
-              <FilmstripCard
-                key={reel.id}
-                film={reel}
-                index={idx}
-                onPlay={() => setActiveFilmId(reel.id)}
-              />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {/* Unified Cinema Arc 3D Carousel (Distinct Animation for Both Mobile & Desktop) */}
+        <MobileCylinderCarousel
+          key={selectedCategory}
+          variant="arc"
+          itemWidthClass="w-[64vw] sm:w-[46vw] lg:w-[30vw]"
+        >
+          {filteredReels.map((reel, idx) => (
+            <FilmstripCard
+              key={reel.id}
+              film={reel}
+              index={idx}
+              onPlay={() => setActiveFilmId(reel.id)}
+            />
+          ))}
+        </MobileCylinderCarousel>
       </div>
 
-      {/* Immersive Video Player Modal with Prev / Next Film Navigation */}
+      {/* Immersive Video Player Modal — Plays Full Video Till End & Loops */}
       <AnimatePresence>
         {activeFilm && (
           <motion.div
@@ -377,7 +333,7 @@ export function FilmsSection() {
             role="dialog"
             aria-modal="true"
             aria-label={`Playing ${activeFilm.title}`}
-            className="fixed inset-0 z-[100] bg-[#071D16]/95 backdrop-blur-2xl flex items-center justify-center p-4 sm:p-8"
+            className="fixed inset-0 z-[100] bg-[#071D16]/95 backdrop-blur-2xl flex items-center justify-center p-3 sm:p-8"
             onClick={() => setActiveFilmId(null)}
           >
             <motion.div
@@ -388,18 +344,18 @@ export function FilmsSection() {
               onClick={(e) => e.stopPropagation()}
               className="w-full max-w-5xl glass-panel rounded-3xl overflow-hidden border border-[#5EBE97]/40 shadow-[0_30px_100px_rgba(0,0,0,0.8)]"
             >
-              <div className="flex items-center justify-between px-5 py-4 border-b border-[#5EBE97]/20">
-                <div>
-                  <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
+              <div className="flex items-center justify-between px-4 sm:px-5 py-3.5 sm:py-4 border-b border-[#5EBE97]/20 gap-2">
+                <div className="min-w-0">
+                  <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#5EBE97] truncate">
                     {activeFilm.category} · {activeFilm.couple} ·{" "}
                     {activeFilmIndex + 1} / {allFilms.length}
                   </p>
-                  <h3 className="font-display text-2xl tracking-wider text-[#D6F7E8]">
+                  <h3 className="font-display text-xl sm:text-2xl tracking-wider text-[#D6F7E8] truncate">
                     {activeFilm.title}
                   </h3>
                 </div>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 shrink-0">
                   <button
                     type="button"
                     onClick={goPrevFilm}
@@ -432,6 +388,7 @@ export function FilmsSection() {
                   key={activeFilm.id}
                   controls
                   autoPlay
+                  loop
                   playsInline
                   poster={activeFilm.posterUrl}
                   className="w-full h-full object-contain"

@@ -3,13 +3,14 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowLeft, FolderOpen, Images, Maximize2 } from "lucide-react";
+import { ArrowLeft, FolderOpen, Grid2X2, Images, Maximize2 } from "lucide-react";
 import { PORTFOLIO_ALBUMS, type PortfolioAlbum } from "@/data/studioData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FullscreenLightbox } from "@/components/sections/FullscreenLightbox";
 import { TiltCard } from "@/components/ui/TiltCard";
 
 export function PortfolioSection() {
+  const [showAllAlbums, setShowAllAlbums] = useState(false);
   const [selectedAlbum, setSelectedAlbum] = useState<PortfolioAlbum | null>(null);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const prefersReduced = useReducedMotion();
@@ -20,8 +21,119 @@ export function PortfolioSection() {
     return "aspect-[4/3]";
   };
 
+  const renderAlbumFolder = (album: PortfolioAlbum, idx: number) => {
+    const backFileLeft = album.photos[1] ?? album.photos[0];
+    const backFileRight = album.photos[2] ?? album.photos[0];
+    const staggerOffset =
+      idx % 2 === 0 ? "lg:-translate-y-12" : "lg:translate-y-20";
+
+    return (
+      <motion.div
+        key={album.id}
+        initial={prefersReduced ? undefined : { opacity: 0, y: 32 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: "-40px" }}
+        transition={{
+          duration: 0.85,
+          delay: idx * 0.14,
+          ease: [0.22, 1, 0.36, 1],
+        }}
+        className={staggerOffset}
+      >
+        <TiltCard maxTilt={5} className="rounded-2xl sm:rounded-3xl">
+          <button
+            type="button"
+            data-cursor="view"
+            onClick={() => setSelectedAlbum(album)}
+            className="group relative w-full text-left focus:outline-none cursor-pointer pt-5 sm:pt-7"
+          >
+            {/* LAYER 1: Liquid-Glass Back Plate & Folder Tab */}
+            <div className="absolute inset-x-1.5 sm:inset-x-2 top-0 bottom-3 sm:bottom-4 rounded-2xl sm:rounded-3xl liquid-glass-folder-back z-0 transition-transform duration-500 group-hover:-translate-y-1">
+              <div className="absolute -top-3 sm:-top-4 left-3 sm:left-5 w-20 sm:w-28 h-4 sm:h-5 rounded-t-xl sm:rounded-t-2xl liquid-glass-folder-back border-b-0 flex items-center px-2 sm:px-3 transition-all duration-300 group-hover:w-24 sm:group-hover:w-32">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#5EBE97]/80 mr-1.5 sm:mr-2" />
+                <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#D6F7E8]/70 truncate">
+                  Album 0{idx + 1}
+                </span>
+              </div>
+            </div>
+
+            {/* LAYER 2: Stacked Photo Files Arranged at the Back */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-3 sm:inset-x-5 top-1.5 sm:top-2 h-24 sm:h-36 z-10 pointer-events-none"
+            >
+              <div className="absolute left-0.5 sm:left-1 top-1 w-[56%] aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-[#D6F7E8]/25 shadow-[0_12px_30px_rgba(0,0,0,0.55)] -rotate-6 origin-bottom-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 group-hover:-translate-x-2 group-hover:-rotate-10">
+                <Image
+                  src={backFileLeft.src}
+                  alt=""
+                  fill
+                  sizes="220px"
+                  className="object-cover brightness-90"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/60 to-transparent" />
+              </div>
+
+              <div className="absolute right-0.5 sm:right-1 top-0 w-[56%] aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-[#5EBE97]/35 shadow-[0_14px_34px_rgba(0,0,0,0.6)] rotate-5 origin-bottom-right transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-7 group-hover:translate-x-2 group-hover:rotate-9">
+                <Image
+                  src={backFileRight.src}
+                  alt=""
+                  fill
+                  sizes="220px"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/55 to-transparent" />
+              </div>
+            </div>
+
+            {/* LAYER 3: Front Liquid-Glass Folder Pocket */}
+            <div className="relative z-20 mt-5 sm:mt-8 liquid-glass-folder liquid-sheen-hover rounded-2xl sm:rounded-3xl overflow-hidden p-2 sm:p-3 transition-all duration-500 group-hover:border-[#5EBE97]/60 group-hover:shadow-[0_28px_65px_rgba(0,0,0,0.6),0_0_38px_rgba(94,190,151,0.22)]">
+              <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/45 to-transparent" />
+
+              <div className="relative aspect-[4/3] w-full rounded-xl sm:rounded-2xl overflow-hidden border border-[#5EBE97]/20">
+                <Image
+                  src={album.coverImage}
+                  alt={album.title}
+                  fill
+                  sizes="(max-width: 768px) 50vw, 25vw"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/90 via-[#071D16]/25 to-transparent" />
+
+                <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/35 text-[9px] sm:text-[10px] text-[#D6F7E8]">
+                  <Images className="w-3 h-3 text-[#5EBE97]" />
+                  <span>{album.photoCount}</span>
+                </div>
+
+                <div className="absolute bottom-2 left-2.5 right-2.5 sm:bottom-3 sm:left-3.5 sm:right-3.5 flex items-end justify-between gap-1.5">
+                  <div className="min-w-0">
+                    <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#5EBE97] truncate">
+                      {album.category}
+                    </p>
+                    <h3 className="font-display text-xl sm:text-2xl tracking-wider text-[#D6F7E8] leading-tight truncate">
+                      {album.title}
+                    </h3>
+                  </div>
+                  <span className="hidden sm:flex w-8 h-8 rounded-full bg-[#174D38]/85 border border-[#5EBE97]/45 items-center justify-center text-[#D6F7E8] group-hover:bg-[#2E7D5B] group-hover:scale-110 transition-all duration-300 shrink-0">
+                    <FolderOpen className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </div>
+
+              <p className="hidden sm:block px-1.5 pt-2.5 pb-1 text-[11px] text-[#D6F7E8]/80 font-light truncate">
+                {album.subtitle}
+              </p>
+            </div>
+          </button>
+        </TiltCard>
+      </motion.div>
+    );
+  };
+
+  const featuredAlbums = PORTFOLIO_ALBUMS.slice(0, 3);
+  const remainingAlbums = PORTFOLIO_ALBUMS.slice(3);
+
   return (
-    <section id="portfolio" className="relative z-10 py-24 sm:py-32 px-4 sm:px-6">
+    <section id="portfolio" className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
       <div id="albums" className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Public Portfolio & Albums"
@@ -31,129 +143,146 @@ export function PortfolioSection() {
         />
 
         <AnimatePresence mode="wait">
-          {!selectedAlbum ? (
-            /* STAGE 1: Liquid-Glass Folders with Stacked Photo Files Arranged at the Back */
+          {!selectedAlbum && !showAllAlbums ? (
+            /* STAGE 1: 4 Folders (3 Featured + 1 "All Albums" Folder) */
             <motion.div
-              key="album-folders"
+              key="featured-4-folders"
               initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -18 }}
               transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-              className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-12 pt-4"
+              className="grid grid-cols-2 lg:grid-cols-4 gap-x-3.5 sm:gap-x-6 gap-y-6 sm:gap-y-10 pt-4 lg:pt-14 lg:pb-24"
             >
-              {PORTFOLIO_ALBUMS.map((album, idx) => {
-                const backFileLeft = album.photos[1] ?? album.photos[0];
-                const backFileRight = album.photos[2] ?? album.photos[0];
+              {featuredAlbums.map((album, idx) => renderAlbumFolder(album, idx))}
 
-                return (
-                  <motion.div
-                    key={album.id}
-                    initial={prefersReduced ? undefined : { opacity: 0, y: 28 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: "-50px" }}
-                    transition={{
-                      duration: 0.65,
-                      delay: idx * 0.07,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
+              {/* 4th Folder: "All Albums" Opener (Down half-step on desktop) */}
+              <motion.div
+                initial={prefersReduced ? undefined : { opacity: 0, y: 32 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{
+                  duration: 0.85,
+                  delay: 0.42,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+                className="lg:translate-y-20"
+              >
+                <TiltCard maxTilt={5} className="rounded-2xl sm:rounded-3xl">
+                  <button
+                    type="button"
+                    data-cursor="view"
+                    onClick={() => setShowAllAlbums(true)}
+                    className="group relative w-full text-left focus:outline-none cursor-pointer pt-5 sm:pt-7"
                   >
-                    <TiltCard maxTilt={5} className="rounded-3xl">
-                      <button
-                        type="button"
-                        data-cursor="view"
-                        onClick={() => setSelectedAlbum(album)}
-                        className="group relative w-full text-left focus:outline-none cursor-pointer pt-7"
-                      >
-                        {/* LAYER 1: Liquid-Glass Back Plate & Folder Tab */}
-                        <div className="absolute inset-x-2 top-0 bottom-4 rounded-3xl liquid-glass-folder-back z-0 transition-transform duration-500 group-hover:-translate-y-1">
-                          {/* Folder Tab */}
-                          <div className="absolute -top-4 left-5 w-32 h-5 rounded-t-2xl liquid-glass-folder-back border-b-0 flex items-center px-3.5 transition-all duration-300 group-hover:w-36">
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#5EBE97]/80 mr-2" />
-                            <span className="text-[9px] uppercase tracking-[0.22em] text-[#D6F7E8]/70 truncate">
-                              Album 0{idx + 1}
-                            </span>
-                          </div>
+                    {/* Back Folder Tab */}
+                    <div className="absolute inset-x-1.5 sm:inset-x-2 top-0 bottom-3 sm:bottom-4 rounded-2xl sm:rounded-3xl liquid-glass-folder-back z-0 transition-transform duration-500 group-hover:-translate-y-1">
+                      <div className="absolute -top-3 sm:-top-4 left-3 sm:left-5 w-24 sm:w-32 h-4 sm:h-5 rounded-t-xl sm:rounded-t-2xl liquid-glass-folder-back border-b-0 flex items-center px-2 sm:px-3 transition-all duration-300 group-hover:w-28 sm:group-hover:w-36">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#5EBE97] mr-1.5 sm:mr-2 animate-pulse" />
+                        <span className="text-[8px] sm:text-[9px] uppercase tracking-[0.18em] text-[#5EBE97] truncate">
+                          {PORTFOLIO_ALBUMS.length} Collections
+                        </span>
+                      </div>
+                    </div>
+
+                    {/* Stacked Files from Remaining Albums */}
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-x-3 sm:inset-x-5 top-1.5 sm:top-2 h-24 sm:h-36 z-10 pointer-events-none"
+                    >
+                      <div className="absolute left-0.5 sm:left-1 top-1 w-[56%] aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-[#D6F7E8]/25 shadow-[0_12px_30px_rgba(0,0,0,0.55)] -rotate-6 origin-bottom-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 group-hover:-translate-x-2 group-hover:-rotate-10">
+                        <Image
+                          src={remainingAlbums[0]?.coverImage ?? PORTFOLIO_ALBUMS[0].coverImage}
+                          alt=""
+                          fill
+                          sizes="220px"
+                          className="object-cover brightness-90"
+                        />
+                      </div>
+                      <div className="absolute right-0.5 sm:right-1 top-0 w-[56%] aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden border border-[#5EBE97]/35 shadow-[0_14px_34px_rgba(0,0,0,0.6)] rotate-5 origin-bottom-right transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-7 group-hover:translate-x-2 group-hover:rotate-9">
+                        <Image
+                          src={remainingAlbums[1]?.coverImage ?? PORTFOLIO_ALBUMS[1].coverImage}
+                          alt=""
+                          fill
+                          sizes="220px"
+                          className="object-cover"
+                        />
+                      </div>
+                    </div>
+
+                    {/* Front Liquid-Glass "All Albums" Folder */}
+                    <div className="relative z-20 mt-5 sm:mt-8 liquid-glass-folder liquid-sheen-hover rounded-2xl sm:rounded-3xl overflow-hidden p-2 sm:p-3 transition-all duration-500 border-[#5EBE97]/45 group-hover:border-[#5EBE97]/80 group-hover:shadow-[0_28px_65px_rgba(0,0,0,0.6),0_0_38px_rgba(94,190,151,0.28)]">
+                      <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/55 to-transparent" />
+
+                      <div className="relative aspect-[4/3] w-full rounded-xl sm:rounded-2xl overflow-hidden border border-[#5EBE97]/30 bg-[#071D16]">
+                        <Image
+                          src={remainingAlbums[2]?.coverImage ?? PORTFOLIO_ALBUMS[2].coverImage}
+                          alt="All Albums"
+                          fill
+                          sizes="(max-width: 768px) 50vw, 25vw"
+                          className="object-cover opacity-55 transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/95 via-[#0E3B2E]/55 to-[#071D16]/40" />
+
+                        <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 inline-flex items-center gap-1 px-2 sm:px-2.5 py-0.5 rounded-full bg-[#071D16]/80 backdrop-blur-md border border-[#5EBE97]/45 text-[9px] sm:text-[10px] text-[#5EBE97]">
+                          <Grid2X2 className="w-3 h-3" />
+                          <span>All {PORTFOLIO_ALBUMS.length}</span>
                         </div>
 
-                        {/* LAYER 2: Stacked Photo Files Arranged at the Back */}
-                        <div
-                          aria-hidden="true"
-                          className="absolute inset-x-5 top-2 h-40 z-10 pointer-events-none"
-                        >
-                          {/* Back-Left File */}
-                          <div className="absolute left-1 top-1 w-[58%] aspect-[4/3] rounded-2xl overflow-hidden border border-[#D6F7E8]/25 shadow-[0_12px_30px_rgba(0,0,0,0.55)] -rotate-6 origin-bottom-left transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-5 group-hover:-translate-x-2 group-hover:-rotate-10">
-                            <Image
-                              src={backFileLeft.src}
-                              alt=""
-                              fill
-                              sizes="220px"
-                              className="object-cover brightness-90"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/60 to-transparent" />
+                        <div className="absolute inset-x-2.5 bottom-2.5 sm:inset-x-3.5 sm:bottom-3 flex items-end justify-between gap-1.5">
+                          <div className="min-w-0">
+                            <p className="text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#5EBE97]">
+                              Enter To View
+                            </p>
+                            <h3 className="font-display text-xl sm:text-2xl tracking-wider text-[#D6F7E8] leading-tight">
+                              All Albums
+                            </h3>
                           </div>
-
-                          {/* Back-Right File */}
-                          <div className="absolute right-1 top-0 w-[58%] aspect-[4/3] rounded-2xl overflow-hidden border border-[#5EBE97]/35 shadow-[0_14px_34px_rgba(0,0,0,0.6)] rotate-5 origin-bottom-right transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:-translate-y-7 group-hover:translate-x-2 group-hover:rotate-9">
-                            <Image
-                              src={backFileRight.src}
-                              alt=""
-                              fill
-                              sizes="220px"
-                              className="object-cover"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/55 to-transparent" />
-                          </div>
+                          <span className="hidden sm:flex w-8 h-8 rounded-full bg-[#2E7D5B] border border-[#5EBE97] items-center justify-center text-[#D6F7E8] group-hover:scale-110 transition-transform">
+                            <Grid2X2 className="w-3.5 h-3.5" />
+                          </span>
                         </div>
+                      </div>
 
-                        {/* LAYER 3: Front Liquid-Glass Folder Pocket */}
-                        <div className="relative z-20 mt-8 liquid-glass-folder liquid-sheen-hover rounded-3xl overflow-hidden p-3.5 transition-all duration-500 group-hover:border-[#5EBE97]/60 group-hover:shadow-[0_28px_65px_rgba(0,0,0,0.6),0_0_38px_rgba(94,190,151,0.22)]">
-                          {/* Subtle top glass rim */}
-                          <div className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/45 to-transparent" />
+                      <p className="hidden sm:block px-1.5 pt-2.5 pb-1 text-[11px] text-[#D6F7E8]/80 font-light truncate">
+                        Browse every public photography collection
+                      </p>
+                    </div>
+                  </button>
+                </TiltCard>
+              </motion.div>
+            </motion.div>
+          ) : !selectedAlbum && showAllAlbums ? (
+            /* STAGE 1B: Expanded All 6 Albums View */
+            <motion.div
+              key="all-albums-grid"
+              initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: -18 }}
+              transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              className="space-y-6"
+            >
+              <div className="glass-panel rounded-3xl p-4 sm:px-6 flex items-center justify-between gap-4">
+                <button
+                  type="button"
+                  onClick={() => setShowAllAlbums(false)}
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/40 text-xs uppercase tracking-[0.16em] text-[#D6F7E8] hover:border-[#5EBE97] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5 text-[#5EBE97]" />
+                  <span>Back</span>
+                </button>
+                <p className="text-xs uppercase tracking-[0.2em] text-[#5EBE97]">
+                  All {PORTFOLIO_ALBUMS.length} Public Albums
+                </p>
+              </div>
 
-                          <div className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden border border-[#5EBE97]/20">
-                            <Image
-                              src={album.coverImage}
-                              alt={album.title}
-                              fill
-                              sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                              className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/90 via-[#071D16]/25 to-transparent" />
-
-                            <div className="absolute top-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/35 text-[11px] text-[#D6F7E8]">
-                              <Images className="w-3.5 h-3.5 text-[#5EBE97]" />
-                              <span>{album.photoCount} Files</span>
-                            </div>
-
-                            <div className="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
-                              <div>
-                                <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
-                                  {album.category}
-                                </p>
-                                <h3 className="font-display text-3xl tracking-wider text-[#D6F7E8]">
-                                  {album.title}
-                                </h3>
-                              </div>
-                              <span className="w-10 h-10 rounded-full bg-[#174D38]/85 border border-[#5EBE97]/45 flex items-center justify-center text-[#D6F7E8] group-hover:bg-[#2E7D5B] group-hover:scale-110 transition-all duration-300 shadow-[0_0_16px_rgba(94,190,151,0.25)]">
-                                <FolderOpen className="w-4 h-4" />
-                              </span>
-                            </div>
-                          </div>
-
-                          <p className="px-2 pt-3 pb-1 text-xs text-[#D6F7E8]/80 font-light">
-                            {album.subtitle}
-                          </p>
-                        </div>
-                      </button>
-                    </TiltCard>
-                  </motion.div>
-                );
-              })}
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-x-3.5 sm:gap-x-7 gap-y-6 sm:gap-y-12 pt-2">
+                {PORTFOLIO_ALBUMS.map((album, idx) => renderAlbumFolder(album, idx))}
+              </div>
             </motion.div>
           ) : (
             /* STAGE 2: Immersive Masonry Gallery */
             <motion.div
-              key={`gallery-${selectedAlbum.id}`}
+              key={`gallery-${selectedAlbum?.id}`}
               initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -16 }}
@@ -169,27 +298,27 @@ export function PortfolioSection() {
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/40 text-xs uppercase tracking-[0.16em] text-[#D6F7E8] hover:border-[#5EBE97] transition-colors cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5 text-[#5EBE97]" />
-                    <span>All Albums</span>
+                    <span>Albums</span>
                   </button>
                   <div>
                     <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
-                      {selectedAlbum.category}
+                      {selectedAlbum?.category}
                     </p>
                     <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8]">
-                      {selectedAlbum.title}
+                      {selectedAlbum?.title}
                     </h3>
                   </div>
                 </div>
 
                 {/* Quick Switch Pills */}
-                <div className="flex flex-wrap gap-2">
+                <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
                   {PORTFOLIO_ALBUMS.map((alb) => (
                     <button
                       key={alb.id}
                       type="button"
                       onClick={() => setSelectedAlbum(alb)}
-                      className={`px-3.5 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
-                        alb.id === selectedAlbum.id
+                      className={`px-3.5 py-1.5 rounded-full text-xs whitespace-nowrap shrink-0 transition-all cursor-pointer ${
+                        alb.id === selectedAlbum?.id
                           ? "bg-[#2E7D5B] text-[#D6F7E8] border border-[#5EBE97]"
                           : "bg-[#071D16]/60 text-[#D6F7E8]/70 border border-[#5EBE97]/20 hover:border-[#5EBE97]/50"
                       }`}
@@ -201,8 +330,8 @@ export function PortfolioSection() {
               </div>
 
               {/* Masonry Grid */}
-              <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
-                {selectedAlbum.photos.map((photo, index) => (
+              <div className="columns-2 lg:columns-3 gap-3 sm:gap-5 space-y-3 sm:space-y-5">
+                {selectedAlbum?.photos.map((photo, index) => (
                   <motion.button
                     key={photo.id}
                     type="button"
@@ -218,7 +347,7 @@ export function PortfolioSection() {
                         src={photo.src}
                         alt={photo.alt}
                         fill
-                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 33vw"
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                     </div>

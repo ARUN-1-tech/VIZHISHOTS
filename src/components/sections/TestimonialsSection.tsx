@@ -117,7 +117,7 @@ export function TestimonialsSection() {
   const displayRating = hoverRating ?? rating;
 
   return (
-    <section id="testimonials" className="relative z-10 py-24 sm:py-32 px-4 sm:px-6">
+    <section id="testimonials" className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Client Words · Interactive Reviews"

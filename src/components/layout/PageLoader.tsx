@@ -14,7 +14,7 @@ export function PageLoader() {
     }
     const timer = setTimeout(() => {
       setVisible(false);
-    }, 1050);
+    }, 1350);
     return () => clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -26,7 +26,7 @@ export function PageLoader() {
           initial={{ opacity: 1 }}
           exit={{
             opacity: 0,
-            transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] },
+            transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
           }}
           aria-hidden="true"
           className="fixed inset-0 z-[120] bg-[#071D16] flex flex-col items-center justify-center px-6 pointer-events-none select-none"

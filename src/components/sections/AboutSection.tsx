@@ -29,11 +29,11 @@ export function AboutSection() {
             clipPath: "inset(0% 0% 0% 0% round 24px)",
             scale: 1,
             opacity: 1,
-            duration: 1.1,
+            duration: 1.35,
             ease: "power3.out",
             scrollTrigger: {
               trigger: primaryFrameRef.current,
-              start: "top 82%",
+              start: "top 80%",
               once: true,
             },
           }
@@ -61,7 +61,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={sectionRef}
-      className="relative z-10 py-24 sm:py-32 px-4 sm:px-6"
+      className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6"
     >
       <div className="max-w-7xl mx-auto">
         <SectionHeading
@@ -119,10 +119,10 @@ export function AboutSection() {
 
           {/* Right: Emerald Glass Storytelling Panel & Demo Highlights */}
           <motion.div
-            initial={prefersReduced ? undefined : { opacity: 0, x: 24 }}
+            initial={prefersReduced ? undefined : { opacity: 0, x: 28 }}
             whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: "-80px" }}
-            transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            viewport={{ once: true, margin: "-60px" }}
+            transition={{ duration: 0.95, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-6 space-y-6"
           >
             <div className="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 md:p-10 space-y-5">
@@ -150,10 +150,10 @@ export function AboutSection() {
               {ABOUT_DATA.highlights.map((stat, idx) => (
                 <motion.div
                   key={stat.label}
-                  initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
+                  initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
-                  transition={{ duration: 0.5, delay: 0.15 + idx * 0.08 }}
+                  transition={{ duration: 0.7, delay: 0.25 + idx * 0.12 }}
                   whileHover={prefersReduced ? undefined : { y: -4 }}
                   className="glass-panel glass-panel-hover rounded-2xl p-4 text-center"
                 >

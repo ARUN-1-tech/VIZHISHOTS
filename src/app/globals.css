@@ -214,6 +214,24 @@
   box-shadow: inset 0 1px 0 rgba(214, 247, 232, 0.18);
 }
 
+.liquid-glass-card {
+  position: relative;
+  background: linear-gradient(
+    145deg,
+    rgba(94, 190, 151, 0.14) 0%,
+    rgba(23, 77, 56, 0.42) 38%,
+    rgba(7, 29, 22, 0.68) 100%
+  );
+  backdrop-filter: blur(24px) saturate(165%);
+  -webkit-backdrop-filter: blur(24px) saturate(165%);
+  border: 1px solid rgba(94, 190, 151, 0.36);
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.55),
+    0 0 32px rgba(94, 190, 151, 0.16),
+    inset 0 1px 0 rgba(214, 247, 232, 0.32),
+    inset 0 -1px 0 rgba(94, 190, 151, 0.18);
+}
+
 .liquid-sheen-hover::before {
   content: "";
   position: absolute;
@@ -238,6 +256,15 @@
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 ::-webkit-scrollbar-track {

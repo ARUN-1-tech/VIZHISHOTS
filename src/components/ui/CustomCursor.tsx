@@ -39,27 +39,37 @@ export function CustomCursor() {
 
     const particles: Particle[] = [];
     let rafId = 0;
-    let lastX = -100;
-    let lastY = -100;
+    let cursorX = -100;
+    let cursorY = -100;
+    let lastMoveX = -100;
+    let lastMoveY = -100;
+    let insideWindow = false;
+    let lastIdleEmit = 0;
 
-    const spawnParticles = (x: number, y: number, count: number, speed = 1.2) => {
+    const spawnParticles = (
+      x: number,
+      y: number,
+      count: number,
+      speed = 1.2,
+      upwardDrift = -0.25
+    ) => {
       for (let i = 0; i < count; i++) {
         const angle = Math.random() * Math.PI * 2;
-        const vel = (Math.random() * 0.9 + 0.2) * speed;
+        const vel = (Math.random() * 0.85 + 0.2) * speed;
         particles.push({
-          x: x + (Math.random() - 0.5) * 6,
-          y: y + (Math.random() - 0.5) * 6,
+          x: x + (Math.random() - 0.5) * 8,
+          y: y + (Math.random() - 0.5) * 8,
           vx: Math.cos(angle) * vel,
-          vy: Math.sin(angle) * vel - 0.25,
-          size: Math.random() * 2.6 + 1.1,
-          alpha: Math.random() * 0.5 + 0.45,
-          decay: Math.random() * 0.016 + 0.014,
+          vy: Math.sin(angle) * vel + upwardDrift,
+          size: Math.random() * 2.5 + 1.1,
+          alpha: Math.random() * 0.45 + 0.45,
+          decay: Math.random() * 0.015 + 0.012,
           color:
             EMERALD_PALETTE[Math.floor(Math.random() * EMERALD_PALETTE.length)],
         });
       }
-      if (particles.length > 140) {
-        particles.splice(0, particles.length - 140);
+      if (particles.length > 150) {
+        particles.splice(0, particles.length - 150);
       }
     };
 
@@ -69,20 +79,41 @@ export function CustomCursor() {
     };
 
     const onMove = (e: MouseEvent) => {
-      const dist = Math.hypot(e.clientX - lastX, e.clientY - lastY);
+      cursorX = e.clientX;
+      cursorY = e.clientY;
+      insideWindow = true;
+
+      const dist = Math.hypot(cursorX - lastMoveX, cursorY - lastMoveY);
       if (dist > 4) {
         const count = dist > 25 ? 4 : 2;
-        spawnParticles(e.clientX, e.clientY, count, 0.9);
-        lastX = e.clientX;
-        lastY = e.clientY;
+        spawnParticles(cursorX, cursorY, count, 0.9);
+        lastMoveX = cursorX;
+        lastMoveY = cursorY;
       }
     };
 
-    const onClick = (e: MouseEvent) => {
-      spawnParticles(e.clientX, e.clientY, 16, 2.4);
+    const onLeave = () => {
+      insideWindow = false;
     };
 
-    const render = () => {
+    const onEnter = () => {
+      insideWindow = true;
+    };
+
+    const onClick = (e: MouseEvent) => {
+      cursorX = e.clientX;
+      cursorY = e.clientY;
+      insideWindow = true;
+      spawnParticles(e.clientX, e.clientY, 16, 2.3);
+    };
+
+    const render = (now: number) => {
+      // Keep the particle trail alive with gentle ambient particles even when stationary
+      if (insideWindow && cursorX >= 0 && cursorY >= 0 && now - lastIdleEmit > 90) {
+        lastIdleEmit = now;
+        spawnParticles(cursorX, cursorY, 1, 0.45, -0.45);
+      }
+
       ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = "lighter";
 
@@ -116,6 +147,8 @@ export function CustomCursor() {
 
     window.addEventListener("resize", onResize, { passive: true });
     window.addEventListener("mousemove", onMove, { passive: true });
+    document.addEventListener("mouseleave", onLeave);
+    document.addEventListener("mouseenter", onEnter);
     window.addEventListener("mousedown", onClick, { passive: true });
     rafId = requestAnimationFrame(render);
 
@@ -123,6 +156,8 @@ export function CustomCursor() {
       cancelAnimationFrame(rafId);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("mousemove", onMove);
+      document.removeEventListener("mouseleave", onLeave);
+      document.removeEventListener("mouseenter", onEnter);
       window.removeEventListener("mousedown", onClick);
     };
   }, [prefersReduced]);

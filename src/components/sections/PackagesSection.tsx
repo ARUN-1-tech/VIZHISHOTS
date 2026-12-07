@@ -1,106 +1,88 @@
 "use client";
 
 import React from "react";
-import { motion, useReducedMotion } from "framer-motion";
 import { Check, Sparkles } from "lucide-react";
 import { PACKAGES } from "@/data/studioData";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { LiquidButton } from "@/components/ui/LiquidButton";
-import { TiltCard } from "@/components/ui/TiltCard";
+import { MobileCylinderCarousel } from "@/components/ui/MobileCylinderCarousel";
 
-interface PackagesSectionProps {
-  onSelectPackage: (packageName: string) => void;
-}
-
-export function PackagesSection({ onSelectPackage }: PackagesSectionProps) {
-  const prefersReduced = useReducedMotion();
-
+export function PackagesSection() {
   return (
-    <section id="packages" className="relative z-10 py-24 sm:py-32 px-4 sm:px-6">
+    <section id="packages" className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Sample Tiers · No Online Payment"
           title="Packages &amp; Pricing"
           scriptAccent="Curated Investments"
-          description="Sample photography and cinema packages for demonstration. Final tailored quotes are shared upon enquiry."
+          description="Sample photography and cinema packages for demonstration. Final tailored quotes are shared upon booking."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch">
-          {PACKAGES.map((pkg, idx) => (
-            <motion.div
+        {/* Unified 3D Liquid-Glass Cylinder Carousel (Mobile & Desktop) */}
+        <MobileCylinderCarousel
+          variant="cylinder"
+          itemWidthClass="w-[64vw] sm:w-[46vw] lg:w-[29vw]"
+        >
+          {PACKAGES.map((pkg) => (
+            <div
               key={pkg.id}
-              initial={prefersReduced ? undefined : { opacity: 0, y: 24 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.65, delay: idx * 0.08 }}
-              className="flex"
+              className={`relative w-full h-[415px] sm:h-[440px] liquid-glass-card nav-sheen rounded-3xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-[#5EBE97]/65 ${
+                pkg.highlighted
+                  ? "border-[#5EBE97]/65 shadow-[0_25px_70px_rgba(94,190,151,0.2)]"
+                  : ""
+              }`}
             >
-              <TiltCard maxTilt={4} className="w-full rounded-3xl flex">
-                <div
-                  className={`relative w-full glass-panel glass-panel-hover rounded-3xl p-7 sm:p-8 flex flex-col justify-between ${
-                    pkg.highlighted
-                      ? "border-[#5EBE97]/60 shadow-[0_25px_70px_rgba(94,190,151,0.16)]"
-                      : ""
-                  }`}
-                >
-                  {pkg.highlighted && (
-                    <div className="absolute -top-3.5 right-6 inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-[#2E7D5B] border border-[#5EBE97] text-[11px] uppercase tracking-[0.18em] text-[#D6F7E8] shadow-lg">
-                      <Sparkles className="w-3 h-3" />
-                      <span>Recommended Sample</span>
-                    </div>
-                  )}
+              {/* Specular Top Rim */}
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/55 to-transparent"
+              />
 
-                  <div>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
-                      {pkg.subtitle}
-                    </p>
-                    <h3 className="font-display text-3xl sm:text-4xl tracking-wider text-[#D6F7E8] mt-1">
-                      {pkg.name}
-                    </h3>
-                    <p className="mt-3 font-display text-2xl sm:text-3xl text-[#5EBE97] tracking-wide">
-                      {pkg.samplePrice}
-                    </p>
-
-                    <div className="mt-6 pt-6 border-t border-[#5EBE97]/20 space-y-3">
-                      {pkg.inclusions.map((inc) => (
-                        <div key={inc} className="flex items-start gap-3">
-                          <span className="mt-0.5 w-5 h-5 rounded-full bg-[#174D38] border border-[#5EBE97]/40 flex items-center justify-center shrink-0">
-                            <Check className="w-3 h-3 text-[#5EBE97]" />
-                          </span>
-                          <span className="text-sm text-[#D6F7E8]/85 font-light">
-                            {inc}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-
-                    {/* Included Services Tags */}
-                    <div className="mt-6 flex flex-wrap gap-2">
-                      {pkg.services.map((svc) => (
-                        <span
-                          key={svc}
-                          className="px-2.5 py-1 rounded-full bg-[#071D16]/70 border border-[#5EBE97]/25 text-[11px] text-[#D6F7E8]/75"
-                        >
-                          {svc}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-8 pt-6 border-t border-[#5EBE97]/15">
-                    <LiquidButton
-                      variant={pkg.highlighted ? "primary" : "ghost"}
-                      onClick={() => onSelectPackage(pkg.name)}
-                      className="w-full justify-center"
-                    >
-                      Enquire Now
-                    </LiquidButton>
-                  </div>
+              {pkg.highlighted && (
+                <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#2E7D5B]/90 border border-[#5EBE97] text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#D6F7E8] shadow-lg">
+                  <Sparkles className="w-3 h-3" />
+                  <span>Popular</span>
                 </div>
-              </TiltCard>
-            </motion.div>
+              )}
+
+              <div>
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#5EBE97] pr-16 truncate">
+                  {pkg.subtitle}
+                </p>
+                <h3 className="font-display text-2xl sm:text-4xl tracking-wider text-[#D6F7E8] mt-1">
+                  {pkg.name}
+                </h3>
+                <p className="mt-2 sm:mt-3 font-display text-xl sm:text-3xl text-[#5EBE97] tracking-wide">
+                  {pkg.samplePrice}
+                </p>
+
+                <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-[#5EBE97]/20 space-y-2 sm:space-y-2.5">
+                  {pkg.inclusions.slice(0, 4).map((inc) => (
+                    <div key={inc} className="flex items-start gap-2.5">
+                      <span className="mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#174D38] border border-[#5EBE97]/40 flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#5EBE97]" />
+                      </span>
+                      <span className="text-[11px] sm:text-sm text-[#D6F7E8]/85 font-light leading-snug line-clamp-2">
+                        {inc}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Included Services Tags */}
+              <div className="mt-4 pt-3.5 border-t border-[#5EBE97]/15 flex flex-wrap gap-1.5 sm:gap-2">
+                {pkg.services.slice(0, 3).map((svc) => (
+                  <span
+                    key={svc}
+                    className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#071D16]/75 border border-[#5EBE97]/25 text-[10px] sm:text-[11px] text-[#D6F7E8]/75"
+                  >
+                    {svc}
+                  </span>
+                ))}
+              </div>
+            </div>
           ))}
-        </div>
+        </MobileCylinderCarousel>
       </div>
     </section>
   );

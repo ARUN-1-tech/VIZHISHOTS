@@ -47,7 +47,7 @@ export function Footer() {
   }, [prefersReduced]);
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-[#5EBE97]/25 bg-[#071D16] pt-20 pb-10 px-4 sm:px-6">
+    <footer className="relative z-10 overflow-hidden border-t border-[#5EBE97]/25 bg-[#071D16] pt-12 pb-6 px-4 sm:px-6">
       {/* Subtle Photographic Backdrop */}
       <div aria-hidden="true" className="absolute inset-0 z-0 opacity-20">
         <Image
@@ -63,11 +63,11 @@ export function Footer() {
       {/* Emerald Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[220px] rounded-full blur-[120px] bg-[#2E7D5B]/35 z-0"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[180px] rounded-full blur-[120px] bg-[#2E7D5B]/35 z-0"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-14 border-b border-[#5EBE97]/20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#5EBE97]/20">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
@@ -138,11 +138,11 @@ export function Footer() {
           </div>
 
           {/* Quick Navigation */}
-          <div className="md:col-span-3 space-y-3">
+          <div className="md:col-span-3 space-y-2.5">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
               Navigation
             </p>
-            <ul className="grid grid-cols-2 md:grid-cols-1 gap-2">
+            <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
               {QUICK_LINKS.map((link) => (
                 <li key={link.label}>
                   <a
@@ -157,7 +157,7 @@ export function Footer() {
           </div>
 
           {/* Demo Contact Info */}
-          <div className="md:col-span-4 space-y-3">
+          <div className="md:col-span-4 space-y-2">
             <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
               Studio Contact (Demo)
             </p>
@@ -170,17 +170,17 @@ export function Footer() {
             <p className="text-xs sm:text-sm text-[#D6F7E8]/80">
               {STUDIO_INFO.contact.email}
             </p>
-            <p className="text-[11px] text-[#D6F7E8]/50 pt-1">
+            <p className="text-[11px] text-[#D6F7E8]/50 pt-0.5">
               {STUDIO_INFO.contact.hours}
             </p>
           </div>
         </div>
 
         {/* Oversized Cinematic Typography */}
-        <div className="py-8 sm:py-12 text-center select-none overflow-hidden">
+        <div className="py-4 sm:py-6 text-center select-none overflow-hidden">
           <p
             ref={wordmarkRef}
-            className="font-display text-[17vw] sm:text-[14vw] lg:text-[11.5rem] leading-[0.84] tracking-[0.08em] text-transparent bg-clip-text bg-gradient-to-b from-[#D6F7E8]/35 via-[#5EBE97]/25 to-[#0E3B2E]/20"
+            className="font-display text-[15vw] sm:text-[12vw] lg:text-[9rem] leading-[0.84] tracking-[0.08em] text-transparent bg-clip-text bg-gradient-to-b from-[#D6F7E8]/35 via-[#5EBE97]/25 to-[#0E3B2E]/20"
           >
             VIZHISHOTS
           </p>

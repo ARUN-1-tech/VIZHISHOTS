@@ -23,10 +23,10 @@ export function SectionHeading({
 
   return (
     <motion.div
-      initial={prefersReduced ? undefined : { opacity: 0, y: 24 }}
+      initial={prefersReduced ? undefined : { opacity: 0, y: 28 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-80px" }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.95, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
       className={`max-w-3xl ${isCenter ? "mx-auto text-center" : "text-left"} mb-12 md:mb-16`}
     >
       <div

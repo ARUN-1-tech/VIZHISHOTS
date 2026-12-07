@@ -29,16 +29,6 @@ export default function HomePage() {
     setEnquiryOpen(true);
   };
 
-  const openForService = (serviceTitle: string) => {
-    setSelectedService(serviceTitle);
-    setEnquiryOpen(true);
-  };
-
-  const openForPackage = (packageName: string) => {
-    setSelectedPackage(packageName);
-    setEnquiryOpen(true);
-  };
-
   return (
     <div className="relative min-h-screen bg-[#071D16] text-[#D6F7E8]">
       <CustomCursor />
@@ -52,7 +42,7 @@ export default function HomePage() {
         <SectionTransition />
         <AboutSection />
         <SectionTransition />
-        <ServicesSection onEnquireService={openForService} />
+        <ServicesSection />
         <SectionTransition />
         <PortfolioSection />
         <SectionTransition />
@@ -60,7 +50,7 @@ export default function HomePage() {
         <SectionTransition />
         <TestimonialsSection />
         <SectionTransition />
-        <PackagesSection onSelectPackage={openForPackage} />
+        <PackagesSection />
         <SectionTransition />
         <ContactSection />
       </main>

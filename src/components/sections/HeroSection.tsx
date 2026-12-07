@@ -157,9 +157,9 @@ export function HeroSection({ onBookDate }: HeroSectionProps) {
       {/* Central Typography & CTA */}
       <div className="relative z-20 max-w-4xl mx-auto text-center">
         <motion.div
-          initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
+          initial={prefersReduced ? undefined : { opacity: 0, y: 22 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
           className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-panel text-[11px] sm:text-xs uppercase tracking-[0.26em] text-[#D6F7E8]/90 mb-6"
         >
           <span className="w-1.5 h-1.5 rounded-full bg-[#5EBE97]" />
@@ -167,36 +167,36 @@ export function HeroSection({ onBookDate }: HeroSectionProps) {
         </motion.div>
 
         <motion.h1
-          initial={prefersReduced ? undefined : { opacity: 0, y: 24 }}
+          initial={prefersReduced ? undefined : { opacity: 0, y: 28 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 1.0, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-6xl sm:text-8xl md:text-9xl tracking-[0.1em] text-[#D6F7E8] leading-[0.88] drop-shadow-[0_10px_35px_rgba(0,0,0,0.75)]"
         >
           {STUDIO_INFO.brandName}
         </motion.h1>
 
         <motion.p
-          initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
+          initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.85, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.95, delay: 0.56, ease: [0.22, 1, 0.36, 1] }}
           className="font-script text-4xl sm:text-5xl md:text-6xl text-[#5EBE97] -mt-2 sm:-mt-3 drop-shadow-[0_4px_20px_rgba(94,190,151,0.35)]"
         >
           {STUDIO_INFO.brandSubtitle}
         </motion.p>
 
         <motion.p
-          initial={prefersReduced ? undefined : { opacity: 0, y: 16 }}
+          initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.34, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.72, ease: [0.22, 1, 0.36, 1] }}
           className="mt-5 max-w-xl mx-auto text-sm sm:text-base text-[#D6F7E8]/85 font-light leading-relaxed"
         >
           {STUDIO_INFO.tagline}
         </motion.p>
 
         <motion.div
-          initial={prefersReduced ? undefined : { opacity: 0, y: 18 }}
+          initial={prefersReduced ? undefined : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.46, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.9, delay: 0.88, ease: [0.22, 1, 0.36, 1] }}
           className="mt-8 flex flex-wrap items-center justify-center gap-4"
         >
           <LiquidButton onClick={onBookDate}>Book Your Date</LiquidButton>
@@ -205,22 +205,37 @@ export function HeroSection({ onBookDate }: HeroSectionProps) {
           </LiquidButton>
         </motion.div>
 
-        {/* Mobile / Compact Fanned Strip */}
-        <div className="mt-10 grid grid-cols-3 gap-2.5 max-w-sm mx-auto md:hidden">
-          {HERO_MEDIA.floatingPhotos.slice(0, 3).map((item) => (
-            <div
-              key={item.id}
-              className="relative aspect-[3/4] rounded-xl overflow-hidden border border-[#5EBE97]/30 shadow-lg"
-            >
+        {/* Mobile Fanned Editorial Photo Deck */}
+        <div className="mt-10 flex items-center justify-center md:hidden">
+          <div className="relative flex items-center justify-center w-72 h-40">
+            <div className="absolute left-2 top-3 w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-[#5EBE97]/35 shadow-[0_14px_30px_rgba(0,0,0,0.65)] -rotate-8">
               <Image
-                src={item.src}
-                alt={item.alt}
+                src={HERO_MEDIA.floatingPhotos[0].src}
+                alt={HERO_MEDIA.floatingPhotos[0].alt}
                 fill
                 sizes="120px"
                 className="object-cover"
               />
             </div>
-          ))}
+            <div className="relative z-10 w-32 aspect-[3/4] rounded-2xl overflow-hidden border border-[#5EBE97]/65 shadow-[0_18px_40px_rgba(0,0,0,0.8),0_0_24px_rgba(94,190,151,0.22)]">
+              <Image
+                src={HERO_MEDIA.floatingPhotos[1].src}
+                alt={HERO_MEDIA.floatingPhotos[1].alt}
+                fill
+                sizes="140px"
+                className="object-cover"
+              />
+            </div>
+            <div className="absolute right-2 top-3 w-28 aspect-[3/4] rounded-2xl overflow-hidden border border-[#5EBE97]/35 shadow-[0_14px_30px_rgba(0,0,0,0.65)] rotate-8">
+              <Image
+                src={HERO_MEDIA.floatingPhotos[2].src}
+                alt={HERO_MEDIA.floatingPhotos[2].alt}
+                fill
+                sizes="120px"
+                className="object-cover"
+              />
+            </div>
+          </div>
         </div>
       </div>
 

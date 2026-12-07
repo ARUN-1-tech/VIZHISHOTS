@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import {
   CheckCircle2,
   Clock,
+  Copy,
   Mail,
   MapPin,
   MessageCircle,
@@ -25,6 +26,31 @@ export function ContactSection() {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const { emailSubject, emailBody, mailtoHref, gmailHref } = useMemo(() => {
+    const subject = `VIZHISHOTS Enquiry — ${eventType} (${name || "Client"})`;
+    const body = [
+      `From: ${name} <${email}>`,
+      `Phone: ${phone}`,
+      `Event Type: ${eventType}`,
+      `Event Date: ${eventDate || "Not specified"}`,
+      `Event Location: ${eventLocation || "Not specified"}`,
+      "",
+      "Message:",
+      message,
+    ].join("\n");
+    return {
+      emailSubject: subject,
+      emailBody: body,
+      mailtoHref: `mailto:${STUDIO_INFO.contact.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        STUDIO_INFO.contact.email
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
+  }, [name, email, phone, eventType, eventDate, eventLocation, message]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -32,32 +58,53 @@ export function ContactSection() {
       setError("Please fill in your name, phone, email, and message.");
       return;
     }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+      setError("Please enter a valid email address.");
+      return;
+    }
     setError("");
     setSubmitted(true);
+    const link = document.createElement("a");
+    link.href = mailtoHref;
+    link.click();
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        `To: ${STUDIO_INFO.contact.email}\nSubject: ${emailSubject}\n\n${emailBody}`
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // ignore clipboard errors
+    }
   };
 
   const whatsappHref = `https://wa.me/${STUDIO_INFO.contact.whatsappNumber}?text=${encodeURIComponent(
     "Hello VIZHISHOTS PHOTOGRAPHY (Demo Enquiry), I would like to check availability for an upcoming event."
   )}`;
 
+  const instagramHref = "https://www.instagram.com/vizhishots.demo/";
+
   return (
-    <section id="contact" className="relative z-10 py-24 sm:py-32 px-4 sm:px-6">
+    <section id="contact" className="relative z-10 py-16 sm:py-24 lg:py-32 px-4 sm:px-6">
       <div className="max-w-7xl mx-auto">
         <SectionHeading
           eyebrow="Get in Touch · Demo Contact"
           title="Let's Connect"
           scriptAccent="Begin Your Story"
-          description="Share your celebration details below or reach out via the demo WhatsApp launcher. All contact details shown are demonstration placeholders."
+          description="Share your celebration details below to send an email directly from your mail app, or reach out via WhatsApp and Instagram."
         />
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-          {/* Left: Demo Studio Details & WhatsApp Card */}
+          {/* Left: Demo Studio Details, WhatsApp & Instagram Cards */}
           <motion.div
             initial={prefersReduced ? undefined : { opacity: 0, x: -20 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-60px" }}
             transition={{ duration: 0.7 }}
-            className="lg:col-span-5 flex flex-col justify-between gap-6"
+            className="lg:col-span-5 flex flex-col justify-between gap-5"
           >
             <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-6 flex-1">
               <div>
@@ -129,30 +176,40 @@ export function ContactSection() {
                   </div>
                 </div>
               </div>
-            </div>
 
-            {/* WhatsApp Quick Contact Panel */}
-            <div className="glass-panel glass-panel-hover rounded-3xl p-6 flex items-center justify-between gap-4">
-              <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
-                  Direct Chat (Demo)
-                </p>
-                <p className="font-display text-2xl tracking-wider text-[#D6F7E8]">
-                  Chat on WhatsApp
-                </p>
-                <p className="text-xs text-[#D6F7E8]/70">
-                  {STUDIO_INFO.contact.whatsappDisplay}
-                </p>
+              {/* Compact WhatsApp & Instagram Inside Studio Info */}
+              <div className="pt-4 border-t border-[#5EBE97]/15 grid grid-cols-2 gap-2.5">
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn text-xs font-medium text-[#D6F7E8]"
+                >
+                  <MessageCircle className="w-3.5 h-3.5 shrink-0" />
+                  <span>WhatsApp</span>
+                </a>
+                <a
+                  href={instagramHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn-ghost text-xs font-medium text-[#D6F7E8]"
+                >
+                  <svg
+                    className="w-3.5 h-3.5 shrink-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
               </div>
-              <a
-                href={whatsappHref}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full liquid-btn text-xs font-medium text-[#D6F7E8] shrink-0"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Message</span>
-              </a>
             </div>
           </motion.div>
 
@@ -173,16 +230,37 @@ export function ContactSection() {
               >
                 <CheckCircle2 className="w-16 h-16 text-[#5EBE97]" />
                 <h3 className="font-display text-4xl tracking-wider text-[#D6F7E8]">
-                  Demo Message Sent
+                  Email Draft Ready
                 </h3>
                 <p className="text-sm text-[#D6F7E8]/80 max-w-md">
                   Thank you, <span className="text-[#5EBE97]">{name}</span>. Your
-                  demo enquiry for{" "}
-                  <span className="text-[#5EBE97]">{eventType}</span> has been
-                  validated and submitted locally.
+                  email client has been opened to send this{" "}
+                  <span className="text-[#5EBE97]">{eventType}</span> enquiry
+                  from <span className="text-[#5EBE97]">{email}</span> to{" "}
+                  <span className="text-[#D6F7E8]">{STUDIO_INFO.contact.email}</span>.
                 </p>
-                <div className="pt-3">
-                  <LiquidButton
+                <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+                  <LiquidButton href={mailtoHref} showArrow={false}>
+                    Open Email App
+                  </LiquidButton>
+                  <a
+                    href={gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-full liquid-btn-ghost text-xs font-medium text-[#D6F7E8]"
+                  >
+                    Send via Gmail
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full glass-panel text-xs text-[#5EBE97] hover:border-[#5EBE97] cursor-pointer"
+                  >
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>{copied ? "Copied!" : "Copy Details"}</span>
+                  </button>
+                  <button
+                    type="button"
                     onClick={() => {
                       setSubmitted(false);
                       setName("");
@@ -192,10 +270,10 @@ export function ContactSection() {
                       setEventLocation("");
                       setMessage("");
                     }}
-                    showArrow={false}
+                    className="px-4 py-3 text-xs text-[#D6F7E8]/70 hover:text-[#D6F7E8] cursor-pointer"
                   >
-                    Send Another Enquiry
-                  </LiquidButton>
+                    New Enquiry
+                  </button>
                 </div>
               </motion.div>
             ) : (
@@ -255,7 +333,7 @@ export function ContactSection() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
                     <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
-                      Email Address *
+                      Your Email Address (From) *
                     </label>
                     <input
                       type="email"
@@ -326,9 +404,9 @@ export function ContactSection() {
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
                   <p className="text-[11px] text-[#D6F7E8]/55">
-                    Demo submission — no personal data is stored externally.
+                    Opens your email app to send to {STUDIO_INFO.contact.email}.
                   </p>
-                  <LiquidButton type="submit">Send Enquiry</LiquidButton>
+                  <LiquidButton type="submit">Send Email Enquiry</LiquidButton>
                 </div>
               </form>
             )}

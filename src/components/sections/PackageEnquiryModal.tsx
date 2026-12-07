@@ -1,9 +1,9 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { CheckCircle2, X } from "lucide-react";
-import { EVENT_TYPES, PACKAGES, SERVICES } from "@/data/studioData";
+import { EVENT_TYPES, PACKAGES, SERVICES, STUDIO_INFO } from "@/data/studioData";
 import { LiquidButton } from "@/components/ui/LiquidButton";
 
 interface PackageEnquiryModalProps {
@@ -33,6 +33,7 @@ export function PackageEnquiryModal({
   );
   const [message, setMessage] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -53,9 +54,62 @@ export function PackageEnquiryModal({
     );
   };
 
+  const { emailSubject, emailBody, mailtoHref, gmailHref } = useMemo(() => {
+    const subject = `VIZHISHOTS Booking — ${selectedPackage} (${name || "Client"})`;
+    const body = [
+      `From: ${name} <${email}>`,
+      `Phone: ${phone}`,
+      `Selected Package: ${selectedPackage}`,
+      `Event Type: ${eventType}`,
+      `Event Date: ${eventDate || "Not specified"}`,
+      `Event Location: ${eventLocation || "Not specified"}`,
+      `Required Services: ${
+        requiredServices.length ? requiredServices.join(", ") : "None selected"
+      }`,
+      "",
+      "Additional Message:",
+      message || "No additional message.",
+    ].join("\n");
+    return {
+      emailSubject: subject,
+      emailBody: body,
+      mailtoHref: `mailto:${STUDIO_INFO.contact.email}?subject=${encodeURIComponent(
+        subject
+      )}&body=${encodeURIComponent(body)}`,
+      gmailHref: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+        STUDIO_INFO.contact.email
+      )}&su=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`,
+    };
+  }, [
+    name,
+    email,
+    phone,
+    selectedPackage,
+    eventType,
+    eventDate,
+    eventLocation,
+    requiredServices,
+    message,
+  ]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    const link = document.createElement("a");
+    link.href = mailtoHref;
+    link.click();
+  };
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(
+        `To: ${STUDIO_INFO.contact.email}\nSubject: ${emailSubject}\n\n${emailBody}`
+      );
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {
+      // ignore clipboard errors
+    }
   };
 
   const resetAndClose = () => {
@@ -107,18 +161,42 @@ export function PackageEnquiryModal({
               <div className="py-10 text-center space-y-4">
                 <CheckCircle2 className="w-14 h-14 text-[#5EBE97] mx-auto" />
                 <h4 className="font-display text-3xl tracking-wider text-[#D6F7E8]">
-                  Demo Enquiry Received
+                  Email Draft Ready
                 </h4>
                 <p className="text-sm text-[#D6F7E8]/80 max-w-md mx-auto">
                   Thank you, <span className="text-[#5EBE97]">{name}</span>. Your
-                  sample enquiry for{" "}
+                  email client has been opened to send this{" "}
                   <span className="text-[#5EBE97]">{selectedPackage}</span> (
-                  {eventType}) has been recorded in this demonstration preview.
+                  {eventType}) enquiry from{" "}
+                  <span className="text-[#5EBE97]">{email}</span> to{" "}
+                  <span className="text-[#D6F7E8]">{STUDIO_INFO.contact.email}</span>.
                 </p>
-                <div className="pt-2">
-                  <LiquidButton onClick={resetAndClose} showArrow={false}>
-                    Done
+                <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+                  <LiquidButton href={mailtoHref} showArrow={false}>
+                    Open Email App
                   </LiquidButton>
+                  <a
+                    href={gmailHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-full liquid-btn-ghost text-xs font-medium text-[#D6F7E8]"
+                  >
+                    Send via Gmail
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="inline-flex items-center justify-center px-4 py-3 rounded-full glass-panel text-xs text-[#5EBE97] hover:border-[#5EBE97] cursor-pointer"
+                  >
+                    {copied ? "Copied!" : "Copy Details"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={resetAndClose}
+                    className="px-4 py-3 text-xs text-[#D6F7E8]/70 hover:text-[#D6F7E8] cursor-pointer"
+                  >
+                    Done
+                  </button>
                 </div>
               </div>
             ) : (

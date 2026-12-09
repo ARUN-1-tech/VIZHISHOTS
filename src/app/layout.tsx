@@ -42,7 +42,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${bebasNeue.variable} ${greatVibes.variable} ${poppins.variable} scroll-smooth h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[#071D16] text-[#D6F7E8] font-sans overflow-x-hidden selection:bg-[#2E7D5B] selection:text-[#D6F7E8]">
+      <body className="min-h-full flex flex-col bg-[#120A05] text-[#FAF0DC] font-sans overflow-x-hidden selection:bg-[#B87A28] selection:text-[#FAF0DC]">
         {children}
       </body>
     </html>

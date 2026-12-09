@@ -76,7 +76,7 @@ export function AboutSection() {
           <div className="lg:col-span-6 relative">
             <div
               ref={primaryFrameRef}
-              className="relative rounded-3xl overflow-hidden border border-[#5EBE97]/30 aspect-[4/5] shadow-[0_25px_70px_rgba(0,0,0,0.55)] group"
+              className="relative rounded-3xl overflow-hidden border border-[#F0B354]/30 aspect-[4/5] shadow-[0_25px_70px_rgba(0,0,0,0.55)] group"
             >
               <Image
                 src={ABOUT_DATA.primaryImage}
@@ -85,18 +85,18 @@ export function AboutSection() {
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover transition-transform duration-700 group-hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/85 via-transparent to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#120A05]/85 via-transparent to-transparent" />
               <div className="absolute bottom-5 left-5 right-5 flex items-center justify-between">
                 <div>
-                  <p className="font-display text-2xl tracking-wider text-[#D6F7E8]">
+                  <p className="font-display text-2xl tracking-wider text-[#FAF0DC]">
                     {ABOUT_DATA.leadPhotographer}
                   </p>
-                  <p className="text-xs text-[#5EBE97] tracking-widest uppercase">
+                  <p className="text-xs text-[#F0B354] tracking-widest uppercase">
                     {ABOUT_DATA.role}
                   </p>
                 </div>
                 <span className="w-10 h-10 rounded-full glass-panel flex items-center justify-center transition-transform duration-500 group-hover:rotate-12">
-                  <Camera className="w-4 h-4 text-[#5EBE97]" />
+                  <Camera className="w-4 h-4 text-[#F0B354]" />
                 </span>
               </div>
             </div>
@@ -104,7 +104,7 @@ export function AboutSection() {
             {/* Overlapping Secondary Detail Frame with GSAP Parallax */}
             <div
               ref={secondaryFrameRef}
-              className="hidden sm:block absolute -bottom-8 -right-4 lg:-right-8 w-48 md:w-56 aspect-[4/3] rounded-2xl overflow-hidden border border-[#5EBE97]/45 shadow-[0_20px_50px_rgba(0,0,0,0.7)] transition-transform duration-500 hover:scale-105"
+              className="hidden sm:block absolute -bottom-8 -right-4 lg:-right-8 w-48 md:w-56 aspect-[4/3] rounded-2xl overflow-hidden border border-[#F0B354]/45 shadow-[0_20px_50px_rgba(0,0,0,0.7)] transition-transform duration-500 hover:scale-105"
             >
               <Image
                 src={ABOUT_DATA.secondaryImage}
@@ -113,7 +113,7 @@ export function AboutSection() {
                 sizes="224px"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-[#071D16]/25" />
+              <div className="absolute inset-0 bg-[#120A05]/25" />
             </div>
           </div>
 
@@ -126,7 +126,7 @@ export function AboutSection() {
             className="lg:col-span-6 space-y-6"
           >
             <div className="glass-panel glass-panel-hover rounded-3xl p-6 sm:p-8 md:p-10 space-y-5">
-              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#5EBE97]">
+              <div className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-[#F0B354]">
                 <Award className="w-4 h-4" />
                 <span>Editorial Philosophy (Demo Copy)</span>
               </div>
@@ -138,7 +138,7 @@ export function AboutSection() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: 0.15 + index * 0.1 }}
-                  className="text-sm sm:text-base text-[#D6F7E8]/85 leading-relaxed font-light"
+                  className="text-sm sm:text-base text-[#FAF0DC]/85 leading-relaxed font-light"
                 >
                   {paragraph}
                 </motion.p>
@@ -157,10 +157,10 @@ export function AboutSection() {
                   whileHover={prefersReduced ? undefined : { y: -4 }}
                   className="glass-panel glass-panel-hover rounded-2xl p-4 text-center"
                 >
-                  <p className="font-display text-3xl sm:text-4xl text-[#5EBE97] tracking-wider">
+                  <p className="font-display text-3xl sm:text-4xl text-[#F0B354] tracking-wider">
                     {stat.value}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#D6F7E8]/75 leading-snug">
+                  <p className="mt-1 text-[11px] text-[#FAF0DC]/75 leading-snug">
                     {stat.label}
                   </p>
                 </motion.div>

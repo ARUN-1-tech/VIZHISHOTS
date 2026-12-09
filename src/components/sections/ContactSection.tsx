@@ -108,69 +108,69 @@ export function ContactSection() {
           >
             <div className="glass-panel rounded-3xl p-7 sm:p-8 space-y-6 flex-1">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+                <p className="text-[11px] uppercase tracking-[0.22em] text-[#F0B354]">
                   Studio Information (Demo)
                 </p>
-                <h3 className="font-display text-3xl tracking-wider text-[#D6F7E8] mt-1">
+                <h3 className="font-display text-3xl tracking-wider text-[#FAF0DC] mt-1">
                   VIZHISHOTS Studio
                 </h3>
-                <p className="mt-2 text-xs text-[#D6F7E8]/65 leading-relaxed">
+                <p className="mt-2 text-xs text-[#FAF0DC]/65 leading-relaxed">
                   {STUDIO_INFO.demoNotice}
                 </p>
               </div>
 
-              <div className="space-y-4 pt-2 border-t border-[#5EBE97]/15">
+              <div className="space-y-4 pt-2 border-t border-[#F0B354]/15">
                 <div className="flex items-start gap-3.5">
-                  <span className="w-9 h-9 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/35 flex items-center justify-center shrink-0">
-                    <Phone className="w-4 h-4 text-[#5EBE97]" />
+                  <span className="w-9 h-9 rounded-full bg-[#331E0F]/75 border border-[#F0B354]/35 flex items-center justify-center shrink-0">
+                    <Phone className="w-4 h-4 text-[#F0B354]" />
                   </span>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#D6F7E8]/55">
+                    <p className="text-[11px] uppercase tracking-wider text-[#FAF0DC]/55">
                       Phone
                     </p>
-                    <p className="text-sm text-[#D6F7E8]">
+                    <p className="text-sm text-[#FAF0DC]">
                       {STUDIO_INFO.contact.phone}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <span className="w-9 h-9 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/35 flex items-center justify-center shrink-0">
-                    <Mail className="w-4 h-4 text-[#5EBE97]" />
+                  <span className="w-9 h-9 rounded-full bg-[#331E0F]/75 border border-[#F0B354]/35 flex items-center justify-center shrink-0">
+                    <Mail className="w-4 h-4 text-[#F0B354]" />
                   </span>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#D6F7E8]/55">
+                    <p className="text-[11px] uppercase tracking-wider text-[#FAF0DC]/55">
                       Email
                     </p>
-                    <p className="text-sm text-[#D6F7E8]">
+                    <p className="text-sm text-[#FAF0DC]">
                       {STUDIO_INFO.contact.email}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <span className="w-9 h-9 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/35 flex items-center justify-center shrink-0">
-                    <MapPin className="w-4 h-4 text-[#5EBE97]" />
+                  <span className="w-9 h-9 rounded-full bg-[#331E0F]/75 border border-[#F0B354]/35 flex items-center justify-center shrink-0">
+                    <MapPin className="w-4 h-4 text-[#F0B354]" />
                   </span>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#D6F7E8]/55">
+                    <p className="text-[11px] uppercase tracking-wider text-[#FAF0DC]/55">
                       Studio Address
                     </p>
-                    <p className="text-sm text-[#D6F7E8]">
+                    <p className="text-sm text-[#FAF0DC]">
                       {STUDIO_INFO.contact.address}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3.5">
-                  <span className="w-9 h-9 rounded-full bg-[#174D38]/75 border border-[#5EBE97]/35 flex items-center justify-center shrink-0">
-                    <Clock className="w-4 h-4 text-[#5EBE97]" />
+                  <span className="w-9 h-9 rounded-full bg-[#331E0F]/75 border border-[#F0B354]/35 flex items-center justify-center shrink-0">
+                    <Clock className="w-4 h-4 text-[#F0B354]" />
                   </span>
                   <div>
-                    <p className="text-[11px] uppercase tracking-wider text-[#D6F7E8]/55">
+                    <p className="text-[11px] uppercase tracking-wider text-[#FAF0DC]/55">
                       Hours
                     </p>
-                    <p className="text-sm text-[#D6F7E8]">
+                    <p className="text-sm text-[#FAF0DC]">
                       {STUDIO_INFO.contact.hours}
                     </p>
                   </div>
@@ -178,12 +178,12 @@ export function ContactSection() {
               </div>
 
               {/* Compact WhatsApp & Instagram Inside Studio Info */}
-              <div className="pt-4 border-t border-[#5EBE97]/15 grid grid-cols-2 gap-2.5">
+              <div className="pt-4 border-t border-[#F0B354]/15 grid grid-cols-2 gap-2.5">
                 <a
                   href={whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn text-xs font-medium text-[#D6F7E8]"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn text-xs font-medium text-[#FAF0DC]"
                 >
                   <MessageCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>WhatsApp</span>
@@ -192,7 +192,7 @@ export function ContactSection() {
                   href={instagramHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn-ghost text-xs font-medium text-[#D6F7E8]"
+                  className="inline-flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-2xl liquid-btn-ghost text-xs font-medium text-[#FAF0DC]"
                 >
                   <svg
                     className="w-3.5 h-3.5 shrink-0"
@@ -228,16 +228,16 @@ export function ContactSection() {
                 transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                 className="h-full flex flex-col items-center justify-center text-center py-12 space-y-4"
               >
-                <CheckCircle2 className="w-16 h-16 text-[#5EBE97]" />
-                <h3 className="font-display text-4xl tracking-wider text-[#D6F7E8]">
+                <CheckCircle2 className="w-16 h-16 text-[#F0B354]" />
+                <h3 className="font-display text-4xl tracking-wider text-[#FAF0DC]">
                   Email Draft Ready
                 </h3>
-                <p className="text-sm text-[#D6F7E8]/80 max-w-md">
-                  Thank you, <span className="text-[#5EBE97]">{name}</span>. Your
+                <p className="text-sm text-[#FAF0DC]/80 max-w-md">
+                  Thank you, <span className="text-[#F0B354]">{name}</span>. Your
                   email client has been opened to send this{" "}
-                  <span className="text-[#5EBE97]">{eventType}</span> enquiry
-                  from <span className="text-[#5EBE97]">{email}</span> to{" "}
-                  <span className="text-[#D6F7E8]">{STUDIO_INFO.contact.email}</span>.
+                  <span className="text-[#F0B354]">{eventType}</span> enquiry
+                  from <span className="text-[#F0B354]">{email}</span> to{" "}
+                  <span className="text-[#FAF0DC]">{STUDIO_INFO.contact.email}</span>.
                 </p>
                 <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
                   <LiquidButton href={mailtoHref} showArrow={false}>
@@ -247,14 +247,14 @@ export function ContactSection() {
                     href={gmailHref}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center px-5 py-3 rounded-full liquid-btn-ghost text-xs font-medium text-[#D6F7E8]"
+                    className="inline-flex items-center justify-center px-5 py-3 rounded-full liquid-btn-ghost text-xs font-medium text-[#FAF0DC]"
                   >
                     Send via Gmail
                   </a>
                   <button
                     type="button"
                     onClick={handleCopy}
-                    className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full glass-panel text-xs text-[#5EBE97] hover:border-[#5EBE97] cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-4 py-3 rounded-full glass-panel text-xs text-[#F0B354] hover:border-[#F0B354] cursor-pointer"
                   >
                     <Copy className="w-3.5 h-3.5" />
                     <span>{copied ? "Copied!" : "Copy Details"}</span>
@@ -270,7 +270,7 @@ export function ContactSection() {
                       setEventLocation("");
                       setMessage("");
                     }}
-                    className="px-4 py-3 text-xs text-[#D6F7E8]/70 hover:text-[#D6F7E8] cursor-pointer"
+                    className="px-4 py-3 text-xs text-[#FAF0DC]/70 hover:text-[#FAF0DC] cursor-pointer"
                   >
                     New Enquiry
                   </button>
@@ -279,10 +279,10 @@ export function ContactSection() {
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5" noValidate>
                 <div>
-                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+                  <p className="text-[11px] uppercase tracking-[0.22em] text-[#F0B354]">
                     Enquiry Form
                   </p>
-                  <h3 className="font-display text-3xl tracking-wider text-[#D6F7E8] mt-1">
+                  <h3 className="font-display text-3xl tracking-wider text-[#FAF0DC] mt-1">
                     Tell Us About Your Day
                   </h3>
                 </div>
@@ -294,7 +294,7 @@ export function ContactSection() {
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: -6 }}
                       role="alert"
-                      className="rounded-xl bg-[#0E3B2E] border border-[#5EBE97]/50 px-4 py-2.5 text-xs text-[#D6F7E8]"
+                      className="rounded-xl bg-[#1F1209] border border-[#F0B354]/50 px-4 py-2.5 text-xs text-[#FAF0DC]"
                     >
                       {error}
                     </motion.p>
@@ -303,7 +303,7 @@ export function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Full Name *
                     </label>
                     <input
@@ -312,11 +312,11 @@ export function ContactSection() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -325,14 +325,14 @@ export function ContactSection() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+91 00000 00000"
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Your Email Address (From) *
                     </label>
                     <input
@@ -341,17 +341,17 @@ export function ContactSection() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Event Type
                     </label>
                     <select
                       value={eventType}
                       onChange={(e) => setEventType(e.target.value)}
-                      className="w-full rounded-xl bg-[#071D16]/90 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/90 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] focus:outline-none focus:border-[#F0B354]"
                     >
                       {EVENT_TYPES.map((type) => (
                         <option key={type} value={type}>
@@ -364,18 +364,18 @@ export function ContactSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Event Date
                     </label>
                     <input
                       type="date"
                       value={eventDate}
                       onChange={(e) => setEventDate(e.target.value)}
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Event Location
                     </label>
                     <input
@@ -383,13 +383,13 @@ export function ContactSection() {
                       value={eventLocation}
                       onChange={(e) => setEventLocation(e.target.value)}
                       placeholder="City or venue"
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                  <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                     Message *
                   </label>
                   <textarea
@@ -398,12 +398,12 @@ export function ContactSection() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us about your event schedule, preferred style, or questions..."
-                    className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/25 px-4 py-3 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/25 px-4 py-3 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                   />
                 </div>
 
                 <div className="pt-2 flex flex-wrap items-center justify-between gap-4">
-                  <p className="text-[11px] text-[#D6F7E8]/55">
+                  <p className="text-[11px] text-[#FAF0DC]/55">
                     Opens your email app to send to {STUDIO_INFO.contact.email}.
                   </p>
                   <LiquidButton type="submit">Send Email Enquiry</LiquidButton>

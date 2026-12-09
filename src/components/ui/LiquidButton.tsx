@@ -51,15 +51,15 @@ export function LiquidButton({
 
   const baseClasses =
     variant === "primary"
-      ? "liquid-btn text-[#D6F7E8]"
-      : "liquid-btn-ghost text-[#D6F7E8]";
+      ? "liquid-btn text-[#FAF0DC]"
+      : "liquid-btn-ghost text-[#FAF0DC]";
 
   const content = (
     <span className="relative z-10 inline-flex items-center justify-center gap-2.5 font-medium tracking-wide text-sm">
       <span>{children}</span>
       {showArrow && (
-        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#D6F7E8]/15 border border-[#5EBE97]/40 transition-transform duration-300 group-hover:translate-x-1">
-          <ArrowRight className="w-3.5 h-3.5 text-[#D6F7E8]" />
+        <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-[#FAF0DC]/15 border border-[#F0B354]/40 transition-transform duration-300 group-hover:translate-x-1">
+          <ArrowRight className="w-3.5 h-3.5 text-[#FAF0DC]" />
         </span>
       )}
     </span>

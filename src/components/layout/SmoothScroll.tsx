@@ -15,12 +15,12 @@ export function SmoothScroll() {
     if (prefersReduced) return;
 
     const lenis = new Lenis({
-      duration: 1.75,
-      lerp: 0.06,
-      easing: (t) => 1 - Math.pow(1 - t, 4),
+      duration: 0.75,
+      lerp: 0.2,
+      easing: (t) => 1 - Math.pow(1 - t, 3),
       smoothWheel: true,
-      wheelMultiplier: 0.9,
-      touchMultiplier: 1.35,
+      wheelMultiplier: 1.0,
+      touchMultiplier: 1.0,
     });
 
     lenis.on("scroll", ScrollTrigger.update);

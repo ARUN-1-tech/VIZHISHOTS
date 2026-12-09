@@ -67,7 +67,7 @@ export function TiltCard({
           hovered ? "opacity-100" : "opacity-0"
         }`}
         style={{
-          boxShadow: "0 0 36px rgba(94, 190, 151, 0.16)",
+          boxShadow: "0 0 36px rgba(240, 179, 84, 0.16)",
         }}
       />
       {children}

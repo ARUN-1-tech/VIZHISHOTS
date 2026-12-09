@@ -25,15 +25,15 @@ export function ServicesSection() {
           {SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group relative w-full h-[320px] sm:h-[370px] liquid-glass-card nav-sheen rounded-3xl overflow-hidden p-3 flex flex-col justify-between transition-all duration-500 hover:border-[#5EBE97]/65"
+              className="group relative w-full h-[320px] sm:h-[370px] liquid-glass-card nav-sheen rounded-3xl overflow-hidden p-3 flex flex-col justify-between transition-all duration-500 hover:border-[#F0B354]/65"
             >
               {/* Specular Top Rim */}
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/55 to-transparent z-20"
+                className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#FAF0DC]/55 to-transparent z-20"
               />
 
-              <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-[#5EBE97]/30">
+              <div className="relative aspect-[16/11] w-full rounded-2xl overflow-hidden border border-[#F0B354]/30">
                 <Image
                   src={service.image}
                   alt={service.title}
@@ -41,17 +41,17 @@ export function ServicesSection() {
                   sizes="(max-width: 768px) 62vw, 30vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#071D16]/85 via-transparent to-transparent" />
-                <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#071D16]/75 backdrop-blur-md border border-[#5EBE97]/40 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#5EBE97]">
+                <div className="absolute inset-0 bg-gradient-to-t from-[#120A05]/85 via-transparent to-transparent" />
+                <span className="absolute top-2.5 left-2.5 px-2.5 py-0.5 rounded-full bg-[#120A05]/75 backdrop-blur-md border border-[#F0B354]/40 text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#F0B354]">
                   {service.tagline}
                 </span>
               </div>
 
               <div className="px-1.5 pt-3 pb-1.5 flex-1 flex flex-col justify-start">
-                <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8] leading-tight truncate group-hover:text-[#5EBE97] transition-colors">
+                <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#FAF0DC] leading-tight truncate group-hover:text-[#F0B354] transition-colors">
                   {service.title}
                 </h3>
-                <p className="mt-1.5 text-xs sm:text-sm text-[#D6F7E8]/75 font-light leading-relaxed line-clamp-3">
+                <p className="mt-1.5 text-xs sm:text-sm text-[#FAF0DC]/75 font-light leading-relaxed line-clamp-3">
                   {service.description}
                 </p>
               </div>

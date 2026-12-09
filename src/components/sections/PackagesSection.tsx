@@ -25,43 +25,43 @@ export function PackagesSection() {
           {PACKAGES.map((pkg) => (
             <div
               key={pkg.id}
-              className={`relative w-full h-[415px] sm:h-[440px] liquid-glass-card nav-sheen rounded-3xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-[#5EBE97]/65 ${
+              className={`relative w-full h-[415px] sm:h-[440px] liquid-glass-card nav-sheen rounded-3xl p-5 sm:p-7 flex flex-col justify-between overflow-hidden transition-all duration-500 hover:border-[#F0B354]/65 ${
                 pkg.highlighted
-                  ? "border-[#5EBE97]/65 shadow-[0_25px_70px_rgba(94,190,151,0.2)]"
+                  ? "border-[#F0B354]/65 shadow-[0_25px_70px_rgba(240, 179, 84,0.2)]"
                   : ""
               }`}
             >
               {/* Specular Top Rim */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#D6F7E8]/55 to-transparent"
+                className="absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-[#FAF0DC]/55 to-transparent"
               />
 
               {pkg.highlighted && (
-                <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#2E7D5B]/90 border border-[#5EBE97] text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#D6F7E8] shadow-lg">
+                <div className="absolute top-3 right-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#B87A28]/90 border border-[#F0B354] text-[9px] sm:text-[10px] uppercase tracking-[0.16em] text-[#FAF0DC] shadow-lg">
                   <Sparkles className="w-3 h-3" />
                   <span>Popular</span>
                 </div>
               )}
 
               <div>
-                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#5EBE97] pr-16 truncate">
+                <p className="text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-[#F0B354] pr-16 truncate">
                   {pkg.subtitle}
                 </p>
-                <h3 className="font-display text-2xl sm:text-4xl tracking-wider text-[#D6F7E8] mt-1">
+                <h3 className="font-display text-2xl sm:text-4xl tracking-wider text-[#FAF0DC] mt-1">
                   {pkg.name}
                 </h3>
-                <p className="mt-2 sm:mt-3 font-display text-xl sm:text-3xl text-[#5EBE97] tracking-wide">
+                <p className="mt-2 sm:mt-3 font-display text-xl sm:text-3xl text-[#F0B354] tracking-wide">
                   {pkg.samplePrice}
                 </p>
 
-                <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-[#5EBE97]/20 space-y-2 sm:space-y-2.5">
+                <div className="mt-4 sm:mt-5 pt-4 sm:pt-5 border-t border-[#F0B354]/20 space-y-2 sm:space-y-2.5">
                   {pkg.inclusions.slice(0, 4).map((inc) => (
                     <div key={inc} className="flex items-start gap-2.5">
-                      <span className="mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#174D38] border border-[#5EBE97]/40 flex items-center justify-center shrink-0">
-                        <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#5EBE97]" />
+                      <span className="mt-0.5 w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-[#331E0F] border border-[#F0B354]/40 flex items-center justify-center shrink-0">
+                        <Check className="w-2.5 h-2.5 sm:w-3 sm:h-3 text-[#F0B354]" />
                       </span>
-                      <span className="text-[11px] sm:text-sm text-[#D6F7E8]/85 font-light leading-snug line-clamp-2">
+                      <span className="text-[11px] sm:text-sm text-[#FAF0DC]/85 font-light leading-snug line-clamp-2">
                         {inc}
                       </span>
                     </div>
@@ -70,11 +70,11 @@ export function PackagesSection() {
               </div>
 
               {/* Included Services Tags */}
-              <div className="mt-4 pt-3.5 border-t border-[#5EBE97]/15 flex flex-wrap gap-1.5 sm:gap-2">
+              <div className="mt-4 pt-3.5 border-t border-[#F0B354]/15 flex flex-wrap gap-1.5 sm:gap-2">
                 {pkg.services.slice(0, 3).map((svc) => (
                   <span
                     key={svc}
-                    className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#071D16]/75 border border-[#5EBE97]/25 text-[10px] sm:text-[11px] text-[#D6F7E8]/75"
+                    className="px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#120A05]/75 border border-[#F0B354]/25 text-[10px] sm:text-[11px] text-[#FAF0DC]/75"
                   >
                     {svc}
                   </span>

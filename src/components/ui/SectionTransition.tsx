@@ -60,11 +60,11 @@ export function SectionTransition() {
     >
       <div
         ref={orbRef}
-        className="absolute w-72 h-14 rounded-full bg-[#5EBE97]/15 blur-2xl pointer-events-none"
+        className="absolute w-72 h-14 rounded-full bg-[#F0B354]/15 blur-2xl pointer-events-none"
       />
       <div
         ref={lineRef}
-        className="w-full h-px bg-gradient-to-r from-transparent via-[#5EBE97]/55 to-transparent"
+        className="w-full h-px bg-gradient-to-r from-transparent via-[#F0B354]/55 to-transparent"
       />
     </div>
   );

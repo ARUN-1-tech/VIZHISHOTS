@@ -47,7 +47,7 @@ export function Footer() {
   }, [prefersReduced]);
 
   return (
-    <footer className="relative z-10 overflow-hidden border-t border-[#5EBE97]/25 bg-[#071D16] pt-12 pb-6 px-4 sm:px-6">
+    <footer className="relative z-10 overflow-hidden border-t border-[#F0B354]/25 bg-[#120A05] pt-12 pb-6 px-4 sm:px-6">
       {/* Subtle Photographic Backdrop */}
       <div aria-hidden="true" className="absolute inset-0 z-0 opacity-20">
         <Image
@@ -57,33 +57,33 @@ export function Footer() {
           sizes="100vw"
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-[#071D16] via-[#071D16]/85 to-[#071D16]" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#120A05] via-[#120A05]/85 to-[#120A05]" />
       </div>
 
       {/* Emerald Ambient Glow */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[180px] rounded-full blur-[120px] bg-[#2E7D5B]/35 z-0"
+        className="pointer-events-none absolute -bottom-24 left-1/2 -translate-x-1/2 w-[540px] h-[180px] rounded-full blur-[120px] bg-[#B87A28]/35 z-0"
       />
 
       <div className="relative z-10 max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#5EBE97]/20">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pb-8 border-b border-[#F0B354]/20">
           {/* Brand Summary */}
           <div className="md:col-span-5 space-y-4">
             <div className="flex items-center gap-3">
-              <span className="w-10 h-10 rounded-full bg-[#174D38]/80 border border-[#5EBE97]/40 flex items-center justify-center">
-                <Aperture className="w-5 h-5 text-[#5EBE97]" />
+              <span className="w-10 h-10 rounded-full bg-[#331E0F]/80 border border-[#F0B354]/40 flex items-center justify-center">
+                <Aperture className="w-5 h-5 text-[#F0B354]" />
               </span>
               <div>
-                <p className="font-display text-2xl tracking-[0.12em] text-[#D6F7E8]">
+                <p className="font-display text-2xl tracking-[0.12em] text-[#FAF0DC]">
                   VIZHISHOTS PHOTOGRAPHY
                 </p>
-                <p className="font-script text-base text-[#5EBE97] -mt-1">
+                <p className="font-script text-base text-[#F0B354] -mt-1">
                   Timeless Stories
                 </p>
               </div>
             </div>
-            <p className="text-xs sm:text-sm text-[#D6F7E8]/75 font-light max-w-sm leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#FAF0DC]/75 font-light max-w-sm leading-relaxed">
               {STUDIO_INFO.tagline}
             </p>
             <div className="flex items-center gap-3 pt-1">
@@ -91,7 +91,7 @@ export function Footer() {
                 whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
                 href="#contact"
                 aria-label="Instagram Demo"
-                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:text-[#5EBE97] transition-colors"
+                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:text-[#F0B354] transition-colors"
               >
                 <svg
                   className="w-4 h-4"
@@ -111,7 +111,7 @@ export function Footer() {
                 whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
                 href="#films"
                 aria-label="YouTube Demo"
-                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:text-[#5EBE97] transition-colors"
+                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:text-[#F0B354] transition-colors"
               >
                 <svg
                   className="w-4 h-4"
@@ -130,7 +130,7 @@ export function Footer() {
                 whileHover={prefersReduced ? undefined : { y: -3, scale: 1.06 }}
                 href="#portfolio"
                 aria-label="Portfolio Share"
-                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:text-[#5EBE97] transition-colors"
+                className="w-9 h-9 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:text-[#F0B354] transition-colors"
               >
                 <Share2 className="w-4 h-4" />
               </motion.a>
@@ -139,7 +139,7 @@ export function Footer() {
 
           {/* Quick Navigation */}
           <div className="md:col-span-3 space-y-2.5">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#F0B354]">
               Navigation
             </p>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-1.5">
@@ -147,7 +147,7 @@ export function Footer() {
                 <li key={link.label}>
                   <a
                     href={link.href}
-                    className="text-xs sm:text-sm text-[#D6F7E8]/75 hover:text-[#5EBE97] transition-colors"
+                    className="text-xs sm:text-sm text-[#FAF0DC]/75 hover:text-[#F0B354] transition-colors"
                   >
                     {link.label}
                   </a>
@@ -158,19 +158,19 @@ export function Footer() {
 
           {/* Demo Contact Info */}
           <div className="md:col-span-4 space-y-2">
-            <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+            <p className="text-[11px] uppercase tracking-[0.22em] text-[#F0B354]">
               Studio Contact (Demo)
             </p>
-            <p className="text-xs sm:text-sm text-[#D6F7E8]/80">
+            <p className="text-xs sm:text-sm text-[#FAF0DC]/80">
               {STUDIO_INFO.contact.address}
             </p>
-            <p className="text-xs sm:text-sm text-[#D6F7E8]/80">
+            <p className="text-xs sm:text-sm text-[#FAF0DC]/80">
               {STUDIO_INFO.contact.phone}
             </p>
-            <p className="text-xs sm:text-sm text-[#D6F7E8]/80">
+            <p className="text-xs sm:text-sm text-[#FAF0DC]/80">
               {STUDIO_INFO.contact.email}
             </p>
-            <p className="text-[11px] text-[#D6F7E8]/50 pt-0.5">
+            <p className="text-[11px] text-[#FAF0DC]/50 pt-0.5">
               {STUDIO_INFO.contact.hours}
             </p>
           </div>
@@ -180,14 +180,14 @@ export function Footer() {
         <div className="py-4 sm:py-6 text-center select-none overflow-hidden">
           <p
             ref={wordmarkRef}
-            className="font-display text-[15vw] sm:text-[12vw] lg:text-[9rem] leading-[0.84] tracking-[0.08em] text-transparent bg-clip-text bg-gradient-to-b from-[#D6F7E8]/35 via-[#5EBE97]/25 to-[#0E3B2E]/20"
+            className="font-display text-[15vw] sm:text-[12vw] lg:text-[9rem] leading-[0.84] tracking-[0.08em] text-transparent bg-clip-text bg-gradient-to-b from-[#FAF0DC]/35 via-[#F0B354]/25 to-[#1F1209]/20"
           >
             VIZHISHOTS
           </p>
         </div>
 
         {/* Copyright */}
-        <div className="pt-4 border-t border-[#5EBE97]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#D6F7E8]/55">
+        <div className="pt-4 border-t border-[#F0B354]/15 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] text-[#FAF0DC]/55">
           <p>&copy; 2026 VIZHISHOTS PHOTOGRAPHY. All rights reserved.</p>
           <p>Sample Portfolio &amp; Business Showcase (Demo Assets)</p>
         </div>

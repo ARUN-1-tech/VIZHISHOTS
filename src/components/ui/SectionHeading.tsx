@@ -30,25 +30,25 @@ export function SectionHeading({
       className={`max-w-3xl ${isCenter ? "mx-auto text-center" : "text-left"} mb-12 md:mb-16`}
     >
       <div
-        className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#0E3B2E]/70 border border-[#5EBE97]/30 text-[#5EBE97] text-xs uppercase tracking-[0.22em] mb-4 ${
+        className={`inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#1F1209]/70 border border-[#F0B354]/30 text-[#F0B354] text-xs uppercase tracking-[0.22em] mb-4 ${
           isCenter ? "mx-auto" : ""
         }`}
       >
-        <span className="w-1.5 h-1.5 rounded-full bg-[#5EBE97] animate-pulse" />
+        <span className="w-1.5 h-1.5 rounded-full bg-[#F0B354] animate-pulse" />
         <span>{eyebrow}</span>
       </div>
 
-      <h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-[0.06em] text-[#D6F7E8] leading-[0.98]">
+      <h2 className="font-display text-4xl sm:text-5xl md:text-6xl tracking-[0.06em] text-[#FAF0DC] leading-[0.98]">
         {title}
         {scriptAccent && (
-          <span className="block font-script text-3xl sm:text-4xl md:text-5xl text-[#5EBE97] tracking-normal mt-1 font-normal">
+          <span className="block font-script text-3xl sm:text-4xl md:text-5xl text-[#F0B354] tracking-normal mt-1 font-normal">
             {scriptAccent}
           </span>
         )}
       </h2>
 
       {description && (
-        <p className="mt-4 text-sm sm:text-base text-[#D6F7E8]/75 leading-relaxed font-light">
+        <p className="mt-4 text-sm sm:text-base text-[#FAF0DC]/75 leading-relaxed font-light">
           {description}
         </p>
       )}

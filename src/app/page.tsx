@@ -30,7 +30,7 @@ export default function HomePage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#071D16] text-[#D6F7E8]">
+    <div className="relative min-h-screen bg-[#120A05] text-[#FAF0DC]">
       <CustomCursor />
       <SmoothScroll />
       <PageLoader />

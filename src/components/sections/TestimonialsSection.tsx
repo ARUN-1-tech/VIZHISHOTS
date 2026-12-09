@@ -139,12 +139,12 @@ export function TestimonialsSection() {
             <span className="inline-flex items-center gap-2">
               {formOpen ? (
                 <>
-                  <X className="w-4 h-4 text-[#5EBE97]" />
+                  <X className="w-4 h-4 text-[#F0B354]" />
                   <span>Close Review Form</span>
                 </>
               ) : (
                 <>
-                  <MessageSquarePlus className="w-4 h-4 text-[#D6F7E8]" />
+                  <MessageSquarePlus className="w-4 h-4 text-[#FAF0DC]" />
                   <span>Rate &amp; Write a Review</span>
                 </>
               )}
@@ -157,7 +157,7 @@ export function TestimonialsSection() {
                 initial={{ opacity: 0, scale: 0.9, x: -8 }}
                 animate={{ opacity: 1, scale: 1, x: 0 }}
                 exit={{ opacity: 0 }}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-xs text-[#5EBE97]"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass-panel text-xs text-[#F0B354]"
               >
                 <CheckCircle2 className="w-4 h-4" />
                 <span>Your review is now featured first!</span>
@@ -179,14 +179,14 @@ export function TestimonialsSection() {
               <form
                 onSubmit={handleReviewSubmit}
                 noValidate
-                className="max-w-2xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-[#5EBE97]/40 space-y-5"
+                className="max-w-2xl mx-auto glass-panel rounded-3xl p-6 sm:p-8 border border-[#F0B354]/40 space-y-5"
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#5EBE97]/20">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#F0B354]/20">
                   <div>
-                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#5EBE97]">
+                    <p className="text-[11px] uppercase tracking-[0.2em] text-[#F0B354]">
                       Share Your Experience
                     </p>
-                    <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8]">
+                    <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#FAF0DC]">
                       Leave a Rating &amp; Review
                     </h3>
                   </div>
@@ -210,14 +210,14 @@ export function TestimonialsSection() {
                           <Star
                             className={`w-6 h-6 transition-colors duration-200 ${
                               active
-                                ? "text-[#5EBE97] fill-[#5EBE97] drop-shadow-[0_0_8px_rgba(94,190,151,0.5)]"
-                                : "text-[#5EBE97]/30"
+                                ? "text-[#F0B354] fill-[#F0B354] drop-shadow-[0_0_8px_rgba(240, 179, 84,0.5)]"
+                                : "text-[#F0B354]/30"
                             }`}
                           />
                         </motion.button>
                       );
                     })}
-                    <span className="ml-2 text-xs text-[#D6F7E8]/75">
+                    <span className="ml-2 text-xs text-[#FAF0DC]/75">
                       {displayRating}/5
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export function TestimonialsSection() {
                 {formError && (
                   <p
                     role="alert"
-                    className="rounded-xl bg-[#0E3B2E] border border-[#5EBE97]/50 px-4 py-2 text-xs text-[#D6F7E8]"
+                    className="rounded-xl bg-[#1F1209] border border-[#F0B354]/50 px-4 py-2 text-xs text-[#FAF0DC]"
                   >
                     {formError}
                   </p>
@@ -234,7 +234,7 @@ export function TestimonialsSection() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Your Name *
                     </label>
                     <input
@@ -243,17 +243,17 @@ export function TestimonialsSection() {
                       value={reviewerName}
                       onChange={(e) => setReviewerName(e.target.value)}
                       placeholder="e.g., Meera & Karthik"
-                      className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/30 px-4 py-2.5 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                    <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                       Event / Session Type
                     </label>
                     <select
                       value={reviewerEvent}
                       onChange={(e) => setReviewerEvent(e.target.value)}
-                      className="w-full rounded-xl bg-[#071D16]/90 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] focus:outline-none focus:border-[#5EBE97]"
+                      className="w-full rounded-xl bg-[#120A05]/90 border border-[#F0B354]/30 px-4 py-2.5 text-sm text-[#FAF0DC] focus:outline-none focus:border-[#F0B354]"
                     >
                       {EVENT_TYPES.map((evt) => (
                         <option key={evt} value={evt}>
@@ -265,7 +265,7 @@ export function TestimonialsSection() {
                 </div>
 
                 <div>
-                  <label className="block text-xs text-[#D6F7E8]/75 mb-1.5">
+                  <label className="block text-xs text-[#FAF0DC]/75 mb-1.5">
                     Your Review *
                   </label>
                   <textarea
@@ -274,7 +274,7 @@ export function TestimonialsSection() {
                     value={reviewText}
                     onChange={(e) => setReviewText(e.target.value)}
                     placeholder="Share what stood out about your experience..."
-                    className="w-full rounded-xl bg-[#071D16]/75 border border-[#5EBE97]/30 px-4 py-2.5 text-sm text-[#D6F7E8] placeholder:text-[#D6F7E8]/40 focus:outline-none focus:border-[#5EBE97]"
+                    className="w-full rounded-xl bg-[#120A05]/75 border border-[#F0B354]/30 px-4 py-2.5 text-sm text-[#FAF0DC] placeholder:text-[#FAF0DC]/40 focus:outline-none focus:border-[#F0B354]"
                   />
                 </div>
 
@@ -282,7 +282,7 @@ export function TestimonialsSection() {
                   <button
                     type="button"
                     onClick={() => setFormOpen(false)}
-                    className="px-4 py-2 text-xs uppercase tracking-wider text-[#D6F7E8]/70 hover:text-[#D6F7E8] cursor-pointer"
+                    className="px-4 py-2 text-xs uppercase tracking-wider text-[#FAF0DC]/70 hover:text-[#FAF0DC] cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -333,28 +333,28 @@ export function TestimonialsSection() {
                           {Array.from({ length: item.rating }).map((_, sIdx) => (
                             <Star
                               key={sIdx}
-                              className="w-4 h-4 text-[#5EBE97] fill-[#5EBE97]"
+                              className="w-4 h-4 text-[#F0B354] fill-[#F0B354]"
                             />
                           ))}
                         </div>
                         <div className="flex items-center gap-2">
                           {item.isUserSubmitted && (
-                            <span className="px-2.5 py-0.5 rounded-full bg-[#2E7D5B]/50 border border-[#5EBE97]/50 text-[10px] uppercase tracking-widest text-[#D6F7E8]">
+                            <span className="px-2.5 py-0.5 rounded-full bg-[#B87A28]/50 border border-[#F0B354]/50 text-[10px] uppercase tracking-widest text-[#FAF0DC]">
                               New Review
                             </span>
                           )}
-                          <Quote className="w-7 h-7 text-[#5EBE97]/35" />
+                          <Quote className="w-7 h-7 text-[#F0B354]/35" />
                         </div>
                       </div>
 
-                      <p className="text-sm sm:text-base text-[#D6F7E8]/85 leading-relaxed font-light italic">
+                      <p className="text-sm sm:text-base text-[#FAF0DC]/85 leading-relaxed font-light italic">
                         &ldquo;{item.quote}&rdquo;
                       </p>
                     </div>
 
-                    <div className="mt-7 pt-5 border-t border-[#5EBE97]/15 flex items-center gap-4">
+                    <div className="mt-7 pt-5 border-t border-[#F0B354]/15 flex items-center gap-4">
                       {item.avatar ? (
-                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#5EBE97]/45 shrink-0">
+                        <div className="relative w-12 h-12 rounded-full overflow-hidden border border-[#F0B354]/45 shrink-0">
                           <Image
                             src={item.avatar}
                             alt={item.name}
@@ -364,15 +364,15 @@ export function TestimonialsSection() {
                           />
                         </div>
                       ) : (
-                        <div className="w-12 h-12 rounded-full bg-[#174D38]/80 border border-[#5EBE97]/45 flex items-center justify-center shrink-0">
-                          <User className="w-5 h-5 text-[#5EBE97]" />
+                        <div className="w-12 h-12 rounded-full bg-[#331E0F]/80 border border-[#F0B354]/45 flex items-center justify-center shrink-0">
+                          <User className="w-5 h-5 text-[#F0B354]" />
                         </div>
                       )}
                       <div>
-                        <h3 className="font-medium text-sm text-[#D6F7E8]">
+                        <h3 className="font-medium text-sm text-[#FAF0DC]">
                           {item.name}
                         </h3>
-                        <p className="text-xs text-[#5EBE97]">{item.event}</p>
+                        <p className="text-xs text-[#F0B354]">{item.event}</p>
                       </div>
                     </div>
                   </motion.article>
@@ -387,7 +387,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={prev}
               aria-label="Previous testimonial"
-              className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all cursor-pointer"
+              className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:scale-105 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -404,8 +404,8 @@ export function TestimonialsSection() {
                   aria-label={`Go to testimonial ${idx + 1}`}
                   className={`h-2 rounded-full transition-all cursor-pointer ${
                     idx === activeIndex
-                      ? "w-7 bg-[#5EBE97]"
-                      : "w-2 bg-[#5EBE97]/30 hover:bg-[#5EBE97]/60"
+                      ? "w-7 bg-[#F0B354]"
+                      : "w-2 bg-[#F0B354]/30 hover:bg-[#F0B354]/60"
                   }`}
                 />
               ))}
@@ -415,7 +415,7 @@ export function TestimonialsSection() {
               type="button"
               onClick={next}
               aria-label="Next testimonial"
-              className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all cursor-pointer"
+              className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:scale-105 transition-all cursor-pointer"
             >
               <ChevronRight className="w-4 h-4" />
             </button>

@@ -14,10 +14,10 @@ interface Particle {
   color: string;
 }
 
-const EMERALD_PALETTE = [
-  "94, 190, 151",  // #5EBE97 glow
-  "214, 247, 232", // #D6F7E8 light highlight
-  "46, 125, 91",   // #2E7D5B emerald accent
+const GOLD_PALETTE = [
+  "240, 179, 84",  // #F0B354 warm gold glow
+  "250, 240, 220", // #FAF0DC cream highlight
+  "184, 122, 40",  // #B87A28 burnished amber
 ];
 
 export function CustomCursor() {
@@ -65,7 +65,7 @@ export function CustomCursor() {
           alpha: Math.random() * 0.45 + 0.45,
           decay: Math.random() * 0.015 + 0.012,
           color:
-            EMERALD_PALETTE[Math.floor(Math.random() * EMERALD_PALETTE.length)],
+            GOLD_PALETTE[Math.floor(Math.random() * GOLD_PALETTE.length)],
         });
       }
       if (particles.length > 150) {

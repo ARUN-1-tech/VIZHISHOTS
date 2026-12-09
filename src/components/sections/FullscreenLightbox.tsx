@@ -65,7 +65,7 @@ export function FullscreenLightbox({
           role="dialog"
           aria-modal="true"
           aria-label={`${albumTitle} photo viewer`}
-          className="fixed inset-0 z-[100] bg-[#071D16]/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6"
+          className="fixed inset-0 z-[100] bg-[#120A05]/95 backdrop-blur-2xl flex flex-col justify-between p-4 sm:p-6"
           onTouchStart={(e) => setTouchStartX(e.touches[0].clientX)}
           onTouchEnd={(e) => {
             if (touchStartX === null) return;
@@ -78,10 +78,10 @@ export function FullscreenLightbox({
           {/* Top Bar */}
           <div className="flex items-center justify-between gap-4 z-10">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.22em] text-[#5EBE97]">
+              <p className="text-[11px] uppercase tracking-[0.22em] text-[#F0B354]">
                 {albumTitle} · {currentIndex + 1} / {photos.length}
               </p>
-              <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#D6F7E8]">
+              <h3 className="font-display text-2xl sm:text-3xl tracking-wider text-[#FAF0DC]">
                 {activePhoto.title}
               </h3>
             </div>
@@ -91,7 +91,7 @@ export function FullscreenLightbox({
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
                 aria-label={zoomed ? "Zoom out" : "Zoom in"}
-                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] transition-colors cursor-pointer"
               >
                 {zoomed ? <ZoomOut className="w-4 h-4" /> : <ZoomIn className="w-4 h-4" />}
               </button>
@@ -102,7 +102,7 @@ export function FullscreenLightbox({
                   onClose();
                 }}
                 aria-label="Close fullscreen viewer"
-                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] transition-colors cursor-pointer"
+                className="w-10 h-10 rounded-full glass-panel flex items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -115,7 +115,7 @@ export function FullscreenLightbox({
               type="button"
               onClick={goPrev}
               aria-label="Previous photograph"
-              className="hidden sm:flex absolute left-2 md:left-4 z-20 w-11 h-11 rounded-full glass-panel items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all cursor-pointer"
+              className="hidden sm:flex absolute left-2 md:left-4 z-20 w-11 h-11 rounded-full glass-panel items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:scale-105 transition-all cursor-pointer"
             >
               <ChevronLeft className="w-5 h-5" />
             </button>
@@ -147,7 +147,7 @@ export function FullscreenLightbox({
               type="button"
               onClick={goNext}
               aria-label="Next photograph"
-              className="hidden sm:flex absolute right-2 md:right-4 z-20 w-11 h-11 rounded-full glass-panel items-center justify-center text-[#D6F7E8] hover:border-[#5EBE97] hover:scale-105 transition-all cursor-pointer"
+              className="hidden sm:flex absolute right-2 md:right-4 z-20 w-11 h-11 rounded-full glass-panel items-center justify-center text-[#FAF0DC] hover:border-[#F0B354] hover:scale-105 transition-all cursor-pointer"
             >
               <ChevronRight className="w-5 h-5" />
             </button>
@@ -155,8 +155,8 @@ export function FullscreenLightbox({
 
           {/* Bottom Caption & Mobile Controls */}
           <div className="flex flex-col sm:flex-row items-center justify-between gap-3 z-10">
-            <div className="inline-flex items-center gap-2 text-xs text-[#D6F7E8]/80">
-              <MapPin className="w-3.5 h-3.5 text-[#5EBE97]" />
+            <div className="inline-flex items-center gap-2 text-xs text-[#FAF0DC]/80">
+              <MapPin className="w-3.5 h-3.5 text-[#F0B354]" />
               <span>{activePhoto.location}</span>
             </div>
 
@@ -164,20 +164,20 @@ export function FullscreenLightbox({
               <button
                 type="button"
                 onClick={goPrev}
-                className="px-4 py-2 rounded-full glass-panel text-xs text-[#D6F7E8]"
+                className="px-4 py-2 rounded-full glass-panel text-xs text-[#FAF0DC]"
               >
                 Previous
               </button>
               <button
                 type="button"
                 onClick={goNext}
-                className="px-4 py-2 rounded-full glass-panel text-xs text-[#D6F7E8]"
+                className="px-4 py-2 rounded-full glass-panel text-xs text-[#FAF0DC]"
               >
                 Next
               </button>
             </div>
 
-            <p className="hidden sm:block text-[11px] uppercase tracking-[0.2em] text-[#D6F7E8]/55">
+            <p className="hidden sm:block text-[11px] uppercase tracking-[0.2em] text-[#FAF0DC]/55">
               Use Arrow Keys or Swipe · Click Image to Zoom
             </p>
           </div>

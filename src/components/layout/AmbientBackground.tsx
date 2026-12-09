@@ -20,16 +20,16 @@ export function AmbientBackground() {
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Deep midnight emerald radial base */}
+      {/* Deep Espresso Brown & Warm Amber Radial Base */}
       <div
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(circle at 18% 12%, rgba(23, 77, 56, 0.34) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(46, 125, 91, 0.22) 0%, transparent 48%), #071D16",
+            "radial-gradient(circle at 18% 12%, rgba(51, 30, 15, 0.42) 0%, transparent 45%), radial-gradient(circle at 82% 72%, rgba(184, 122, 40, 0.22) 0%, transparent 48%), #120A05",
         }}
       />
 
-      {/* Slow drifting emerald glow */}
+      {/* Slow Drifting Warm Amber Glow */}
       <motion.div
         animate={
           prefersReduced
@@ -41,7 +41,7 @@ export function AmbientBackground() {
               }
         }
         transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full blur-[120px] bg-[#2E7D5B]/30"
+        className="absolute -top-32 -left-24 w-[420px] h-[420px] rounded-full blur-[120px] bg-[#B87A28]/25"
       />
 
       <motion.div
@@ -55,30 +55,30 @@ export function AmbientBackground() {
               }
         }
         transition={{ duration: 26, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-[45%] -right-32 w-[480px] h-[480px] rounded-full blur-[140px] bg-[#5EBE97]/15"
+        className="absolute top-[45%] -right-32 w-[480px] h-[480px] rounded-full blur-[140px] bg-[#F0B354]/15"
       />
 
-      {/* Subtle emerald wave line */}
+      {/* Subtle Gold Wave Line */}
       <svg
-        className="absolute bottom-0 left-0 w-full h-64 opacity-[0.07]"
+        className="absolute bottom-0 left-0 w-full h-64 opacity-[0.08]"
         viewBox="0 0 1440 320"
         preserveAspectRatio="none"
       >
         <path
           fill="none"
-          stroke="#5EBE97"
+          stroke="#F0B354"
           strokeWidth="1.5"
           d="M0,192L80,181.3C160,171,320,149,480,165.3C640,181,800,235,960,240C1120,245,1280,203,1360,181.3L1440,160"
         />
         <path
           fill="none"
-          stroke="#2E7D5B"
+          stroke="#B87A28"
           strokeWidth="1"
           d="M0,240L120,224C240,208,480,176,720,186.7C960,197,1200,251,1320,277.3L1440,304"
         />
       </svg>
 
-      {/* Minimal floating emerald particles */}
+      {/* Minimal Floating Gold Particles */}
       {!prefersReduced &&
         PARTICLES.map((p, idx) => (
           <motion.span
@@ -99,7 +99,7 @@ export function AmbientBackground() {
               repeat: Infinity,
               ease: "easeInOut",
             }}
-            className="absolute rounded-full bg-[#5EBE97] blur-[0.5px]"
+            className="absolute rounded-full bg-[#F0B354] blur-[0.5px]"
           />
         ))}
     </div>

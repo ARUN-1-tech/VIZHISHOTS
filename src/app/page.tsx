@@ -11,7 +11,6 @@ import { AboutSection } from "@/components/sections/AboutSection";
 import { ServicesSection } from "@/components/sections/ServicesSection";
 import { PortfolioSection } from "@/components/sections/PortfolioSection";
 import { FilmsSection } from "@/components/sections/FilmsSection";
-import { TestimonialsSection } from "@/components/sections/TestimonialsSection";
 import { PackagesSection } from "@/components/sections/PackagesSection";
 import { ContactSection } from "@/components/sections/ContactSection";
 import { Footer } from "@/components/layout/Footer";
@@ -47,8 +46,6 @@ export default function HomePage() {
         <PortfolioSection />
         <SectionTransition />
         <FilmsSection />
-        <SectionTransition />
-        <TestimonialsSection />
         <SectionTransition />
         <PackagesSection />
         <SectionTransition />
